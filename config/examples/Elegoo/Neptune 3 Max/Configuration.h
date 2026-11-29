@@ -1920,6 +1920,7 @@
 
 // Disable axis steppers immediately when they're not being stepped.
 // WARNING: When motors turn off there is a chance of losing position accuracy!
+// The axis must hold its position mechanically while unpowered. The position remains trusted.
 //#define DISABLE_X
 //#define DISABLE_Y
 //#define DISABLE_Z
