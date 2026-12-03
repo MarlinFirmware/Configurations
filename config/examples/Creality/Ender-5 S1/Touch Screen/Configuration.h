@@ -1,6 +1,6 @@
 /**
  * Marlin 3D Printer Firmware
- * Copyright (c) 2023 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
+ * Copyright (c) 2026 MarlinFirmware [https://github.com/MarlinFirmware/Marlin]
  *
  * Based on Sprinter and grbl.
  * Copyright (c) 2011 Camiel Gubbels / Erik van der Zalm
@@ -3520,7 +3520,6 @@
 #if ENABLED(CREALITY_RTS)
   #define CREALITY_WIFI        // Creality WiFi module
   #define MENU_RESET_WIFI      // The controller has a menu to reset WiFi with RESET_WIFI_PIN
-  #define LCD_BAUDRATE 115200
 #endif
 
 //
