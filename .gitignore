@@ -43,3 +43,5 @@ applet/
 .vscode/
 .zed/
 *mcp*.db
+
+.claude/
