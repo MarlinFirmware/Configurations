@@ -1352,6 +1352,13 @@
   //#define RESONANCE_TEST              // Sine sweep motion for resonance study
 #endif
 
+// @section accelerometer
+
+/**
+ * Enable support for the ADXL345 accelerometer over SPI
+ */
+//#define ACCELEROMETER_ADXL345
+
 // @section motion
 
 #define AXIS_RELATIVE_MODES { false, false, false, false }
