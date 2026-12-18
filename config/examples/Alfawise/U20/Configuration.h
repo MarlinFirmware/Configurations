@@ -2078,6 +2078,12 @@
 //#define V_SAFETY_STOP
 //#define W_SAFETY_STOP
 
+/**
+ * Abort printing when any limit switch is triggered.
+ * Hardware endstops must be activated for this option to work.
+ */
+#define ABORT_ON_ENDSTOP_HIT
+
 // @section geometry
 
 #if ANY(U30, LK2, LK4)
