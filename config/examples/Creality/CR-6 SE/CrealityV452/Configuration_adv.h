@@ -3870,6 +3870,33 @@
 // @section cnc
 
 /**
+ * CNC Coordinate Systems
+ *
+ * Enables G53 and G54-G59.3 commands to select coordinate systems
+ * and G92.1 to reset the workspace to native machine space.
+ */
+//#define CNC_COORDINATE_SYSTEMS
+
+/**
+ * Coordinate System Scaling
+ *
+ * Enable G51 to scale and G50 to cancel scaling of the coordinate system.
+ * Mirroring can be achieved by using G51 with negative factors.
+ *
+ */
+//#define SCALE_WORKSPACE
+
+/**
+ * Rotate Workspace
+ *
+ * Enable G68 to rotate and G69 to cancel rotation of the workspace.
+ */
+//#define ROTATE_WORKSPACE
+#if ENABLED(ROTATE_WORKSPACE) && DISABLED(DELTA)
+  //#define LIMIT_ROTATION_ANGLE // Limit rotation on square beds
+#endif
+
+/**
  * Spindle & Laser control
  *
  * Add the M3, M4, and M5 commands to turn the spindle/laser on and off, and
@@ -4134,15 +4161,16 @@
   #define POWER_MONITOR_VOLTAGE_OFFSET  0         // Offset (in volts) applied to the calculated voltage
 #endif
 
-// @section cnc
+// @section safety
 
 /**
- * CNC Coordinate Systems
+ * Stepper Driver Anti-SNAFU Protection
  *
- * Enables G53 and G54-G59.3 commands to select coordinate systems
- * and G92.1 to reset the workspace to native machine space.
+ * If the SAFE_POWER_PIN is defined for your board, Marlin will check
+ * that stepper drivers are properly plugged in before applying power.
+ * Disable protection if your stepper drivers don't support the feature.
  */
-//#define CNC_COORDINATE_SYSTEMS
+//#define DISABLE_DRIVER_SAFE_POWER_PROTECT
 
 // @section security
 
