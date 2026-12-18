@@ -1346,6 +1346,13 @@
   //#define SHAPING_MENU                // Add a menu to the LCD to set shaping parameters.
 #endif
 
+// @section accelerometer
+
+/**
+ * Enable support for the ADXL345 accelerometer over SPI
+ */
+//#define ACCELEROMETER_ADXL345
+
 #if ANY(INPUT_SHAPING_X, INPUT_SHAPING_Y, INPUT_SHAPING_Z, FTM_SHAPER_ZV, FTM_SHAPER_ZVD, FTM_SHAPER_ZVDD, FTM_SHAPER_ZVDDD, FTM_SHAPER_EI, FTM_SHAPER_2HEI, FTM_SHAPER_3HEI, FTM_SHAPER_MZV)
   //#define RESONANCE_TEST              // Sine sweep motion for resonance study
 #endif
