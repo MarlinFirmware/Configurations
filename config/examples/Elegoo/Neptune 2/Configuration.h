@@ -2149,7 +2149,8 @@
 #define FILAMENT_RUNOUT_SENSOR
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)
   #ifdef IS_BMG
-    #define FIL_RUNOUT_ENABLED_DEFAULT false // Enable the sensor on startup. Override with M412 followed by M500.
+    #define FIL_RUNOUT_ENABLED_DEFAULT false // Enable sensor monitoring on startup. Override with M412 followed by M500.
+  #define FIL_RUNOUT_ENABLED { true }     // Individual runout sensors default enabled state. Override with M591 followed by M500.
   #else
     #define FIL_RUNOUT_ENABLED_DEFAULT true
   #endif
