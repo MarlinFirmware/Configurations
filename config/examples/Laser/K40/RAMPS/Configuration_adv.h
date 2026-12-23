@@ -192,6 +192,27 @@
 //#define MAX31865_WIRE_OHMS_BED            0.0f
 
 /**
+ * ADS1115 16-bit I2C ADC for thermistors
+ * Read thermistors through an ADS1115 instead of the MCU's ADC. Each thermistor still needs its
+ * pull-up resistor, and TEMP_SENSOR_n still selects its table. Read failures halt the printer.
+ * The inputs must not exceed the ADS1115 supply voltage, so use the same rail for its VDD and the pull-ups.
+ */
+//#define ADS1115_THERMISTORS
+#if ENABLED(ADS1115_THERMISTORS)
+  #define ADS1115_ADDRESS         0x48  // (0x48-0x4B) Set by the ADDR pin.
+  #define ADS1115_VREF_MV         5000  // (mV) Voltage of the thermistor pull-ups.
+  //#define ADS1115_VREF_CHANNEL     3  // (0-3) Input wired to the pull-up voltage, to correct for supply changes.
+                                        // Fault if 20% from ADS1115_VREF_MV.
+  //#define ADS1115_RDY_PIN         -1  // Pin wired to ALERT/RDY, to check for a finished conversion without I2C traffic.
+                                        // Uses the pin's pull-up.
+  #define ADS1115_CHANNEL_0          0  // (0-3) Input for TEMP_SENSOR_0
+  //#define ADS1115_CHANNEL_1        1  // (0-3) Input for TEMP_SENSOR_1
+  //#define ADS1115_CHANNEL_2        2  // (0-3) Input for TEMP_SENSOR_2
+  #define ADS1115_CHANNEL_BED        1  // (0-3) Input for TEMP_SENSOR_BED
+  //#define ADS1115_CHANNEL_CHAMBER  2  // (0-3) Input for TEMP_SENSOR_CHAMBER
+#endif
+
+/**
  * Hephestos 2 24V heated bed upgrade kit.
  * https://www.en3dstudios.com/product/bq-hephestos-2-heated-bed-kit/
  */
@@ -797,6 +818,9 @@
   //#define CASE_LIGHT_NO_BRIGHTNESS          // Disable brightness control. Enable for non-PWM lighting.
   //#define CASE_LIGHT_MAX_PWM 128            // Limit PWM duty cycle (0-255)
   //#define CASE_LIGHT_MENU                   // Add Case Light options to the LCD menu
+  #if ALL(TFT_COLOR_UI, TOUCH_SCREEN) && DISABLED(NOVIN3DP_GALAXY_UI)
+    //#define CASE_LIGHT_STATUS_BUTTON        // TFT Color UI touch: Case Light toggle on the Status Screen
+  #endif
   #if ENABLED(NEOPIXEL_LED)
     //#define CASE_LIGHT_USE_NEOPIXEL         // Use NeoPixel LED as case light
   #endif
@@ -1585,7 +1609,7 @@
 //#define DISABLE_REDUCED_ACCURACY_WARNING
 
 #if HAS_MANUAL_MOVE_MENU
-  #define MANUAL_FEEDRATE { 50*60, 50*60 } // (mm/min) Feedrates for manual moves along X, Y, Z, E from panel
+  #define MANUAL_FEEDRATE { 50*60, 50*60 }             // (mm/min) Feedrates for manual moves along X, Y, Z, E from panel
   #define FINE_MANUAL_MOVE 0.025    // (mm) Smallest manual move (< 0.1mm) applying to Z on most machines
   #if IS_ULTIPANEL
     #define MANUAL_E_MOVES_RELATIVE // Display extruder move distance rather than "position"
@@ -1981,6 +2005,8 @@
   // LCD's font must contain the characters. Check your selected LCD language.
   //#define UTF_FILENAME_SUPPORT
 
+  // Long filenames are limited to 26 characters (or 65 with LONG_FILENAME_HOST_SUPPORT,
+  // LONG_FILENAME_WRITE_SUPPORT, SCROLL_LONG_FILENAMES, or a DWIN or color TFT display).
   //#define LONG_FILENAME_HOST_SUPPORT    // Get the long filename of a file/folder with 'M33 <dosname>' and list long filenames with 'M20 L'
   //#define LONG_FILENAME_WRITE_SUPPORT   // Create / delete files with long filenames via M28, M30, and Binary Transfer Protocol
   //#define M20_TIMESTAMP_SUPPORT         // Include timestamps by adding the 'T' flag to M20 commands
@@ -4004,6 +4030,7 @@
      *
      * - The machine starts in continuous inline mode and returns to it after M5.
      * - Moves use the last 'S' power. Only these moves can fire the laser.
+     * - G0 moves with the laser off, and keeps the 'S' power for the next G1.
      * - 'M3' without 'I' turns the laser on at once, until M5 or the next move.
      *
      * For G-code written for older laser firmware, such as the Buildlog / K40 laser forks.
