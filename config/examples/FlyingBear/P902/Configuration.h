@@ -3503,6 +3503,11 @@
 //#define SOVOL_SV06_RTS
 
 //
+// Ender-3 S1 Pro Resistive Touch Screen
+//
+//#define E3S1PRO_RTS
+
+//
 // Creality Resistive Touch Screen
 // As found in the Creality Ender-5 S1
 //
