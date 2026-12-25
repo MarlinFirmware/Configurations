@@ -1193,8 +1193,6 @@
   #define TPARA_OFFSET_Y    0         // (mm)
   #define TPARA_OFFSET_Z    0         // (mm)
 
-  #define FEEDRATE_SCALING        // Convert XY feedrate from mm/s to degrees/s on the fly
-
   // Radius around the center where the arm cannot reach
   #define MIDDLE_DEAD_ZONE_R   0      // (mm)
 #endif
@@ -1249,7 +1247,8 @@
   // Needed if the tool is not perfectly aligned to the center of the polar axis.
   #define POLAR_CENTER_OFFSET 0.0f          // (mm)
 
-  #define FEEDRATE_SCALING                  // Convert XY feedrate from mm/s to degrees/s on the fly
+  // Speed up moves that turn the table near its center, where it has to turn far for a short distance
+  #define POLAR_FEEDRATE_SCALING
 #endif
 
 //===========================================================================
