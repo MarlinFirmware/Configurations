@@ -10,6 +10,7 @@
 - [Flashing Marlin JUST USING SD](#flashing-marlin-just-using-sd)
 - [Flashing Marlin Firmware MANUALLY (OBSOLETE!)](#flashing-marlin-firmware-manually-obsolete)
 - [Known Issues](#known-issues)
+  - [Check the Z sensor](#check-the-z-sensor)
 
 # Save Printer Settings (Optional, but recommended)
 
@@ -36,19 +37,21 @@ You need to edit `Configuration.h` to set up your printer.
 
 ## 1. Board Version
 
-For ***V5*** and ***V8***
+For ***V5***
 
 ```cpp
-// For V5 and V8
 #define MOTHERBOARD BOARD_CHITU3D_V5
 ```
 
 For ***V6***
 
 ```cpp
-// For V6
 #define MOTHERBOARD BOARD_CHITU3D_V6
 ```
+
+For ***V8***
+
+Some V8 boards match V5 and others match V6. Start with `BOARD_CHITU3D_V5`. If the screen or the Z sensor doesn't work, try `BOARD_CHITU3D_V6`. Before homing Z for the first time, follow [Check the Z sensor](#check-the-z-sensor).
 
 ## 2. Bed size
 
@@ -222,22 +225,28 @@ OBSOLETE! JUST USE THE FIRST METHOD.
 
 # Known Issues
 
-Some random V5 boards have a problem with the PIN that the Z-MIN Probe is connected to, causing the probe to appear triggered all the time. Due to this issue the probe always fails.
+## Check the Z sensor
 
-If you have this issue, edit the file: `buildroot/share/PlatformIO/variants/CHITU_F103/wirish/boards_setup.cpp`
+Do this before the first `G28`. If Marlin can't read the sensor the bed can crash into the nozzle.
 
-Change these lines:
+1. Move the bed well away from the sensor and send `M119`. It should report `z_min: open`.
+2. Hold a piece of metal under the sensor so its light changes, and send `M119` again. It should report `z_min: TRIGGERED`.
+
+### `z_min` is `TRIGGERED` until the sensor is activated once
+
+This affects some boards with the Z sensor on pin `PA14`. Try these in order, repeating the check from a cold power-up each time:
+
+1. In `Configuration.h` enable `ENDSTOPPULLUP_ZMIN`. (`ENDSTOPPULLUP_ZMIN_PROBE` has no effect here because the probe uses the Z endstop pin.)
+2. With `BOARD_CHITU3D_V5`, build the `chitu_v5_gpio_init` environment instead of `chitu_f103`. The firmware file will be `.pio/build/chitu_v5_gpio_init/update.cbd`.
+
+### `z_min` never changes
+
+The sensor may be on a different pin. On some boards, such as the CXY-V6-191017, it is on `PG9` instead of `PA14`. To find the pin, enable `PINS_DEBUGGING` in `Configuration_adv.h`, send `M43 W I`, and activate the sensor to see which pin changes.
+
+If it is `PG9`, use `BOARD_CHITU3D_V6` and add this line to `Configuration.h`. (Requires Marlin 2.1.3 or later.)
+
 ```cpp
-__weak void board_setup_gpio(void) {
-    gpio_init_all();
-}
-```
-To:
-```cpp
-__weak void board_setup_gpio(void) {
-    GPIOA->regs->BSRR = (1U << PA14);
-    gpio_init_all();
-}
+#define Z_STOP_PIN PG9
 ```
 
-A patch may already have been applied to Marlin by the time you read this.
+If you still have trouble, add your board's full label and your `M119` and `M43` results to [issue #321](//github.com/MarlinFirmware/Configurations/issues/321).
