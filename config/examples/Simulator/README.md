@@ -17,7 +17,7 @@ The two files in this folder are the general-purpose simulator configuration. Ea
 | `Plotter Hanging` | `POLARGRAPH`, based on the Polargraph example |
 | `Plotter Polar` | `POLAR`, with a pen on a servo |
 
-The plotters need a MarlinSimUI that includes MarlinFirmware/MarlinSimUI#14 to draw with a pen.
+The plotters need MarlinSimUI v26.12.24 or later to draw with a pen. See `MarlinSimUI=` in `ini/native.ini`.
 
 ## Building
 
