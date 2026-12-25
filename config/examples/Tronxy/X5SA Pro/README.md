@@ -167,9 +167,9 @@ This method is no longer recommended. If you must use it:
 
 ## Known Issues
 
-The pull request [28059](//github.com/MarlinFirmware/Marlin/pull/28059) has not yet merged. Until it does, you must manually override the Z‑stop pin in `pins_CHITU3D_V6.h` because the CXY‑V6‑191017 board uses PG9 instead of PA14.
+The CXY‑V6‑191017 board has the Z sensor on `PG9` instead of `PA14`, so this configuration sets `Z_STOP_PIN` to `PG9`. This requires Marlin 2.1.3 or later, which includes [#28059](//github.com/MarlinFirmware/Marlin/pull/28059).
 
-In `pins_CHITU3D_V6.h` replace:
+With an older version you must also edit `pins_CHITU3D_V6.h` and replace:
 
 ```cpp
 #define Z_STOP_PIN PA14
