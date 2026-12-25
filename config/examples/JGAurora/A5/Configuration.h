@@ -42,7 +42,7 @@
  *
  * Advanced settings can be found in Configuration_adv.h
  */
-#define CONFIGURATION_H_VERSION 02010300
+#define CONFIGURATION_H_VERSION 02010301
 
 //===========================================================================
 //============================= Getting Started =============================
@@ -379,6 +379,10 @@
   #if ENABLED(SWITCHING_TOOLHEAD)
     #define SWITCHING_TOOLHEAD_SERVO_NR       2         // Index of the servo connector
     #define SWITCHING_TOOLHEAD_SERVO_ANGLES { 0, 180 }  // (degrees) Angles for Lock, Unlock
+    //#define SWITCHING_TOOLHEAD_Z_POS      100         // (mm) Z position of the docks, for printers where the toolhead moves in Z.
+                                                      // Leave disabled if the bed moves in Z.
+    //#define SWITCHING_TOOLHEAD_Z_CLEAR     60         // (mm) Lower the tools into the docks from above. Z distance above the docks
+                                                      // for unobstructed X moves. Requires SWITCHING_TOOLHEAD_Z_POS.
   #elif ENABLED(MAGNETIC_SWITCHING_TOOLHEAD)
     #define SWITCHING_TOOLHEAD_Y_RELEASE      5         // (mm) Security distance Y axis, from the dock toward the work area
     #define SWITCHING_TOOLHEAD_X_SECURITY   { 90, 150 } // (mm) Security distance X axis (T0,T1)
@@ -1213,8 +1217,6 @@
   #define TPARA_TCP_OFFSET_Y     0.0     // (mm)
   #define TPARA_TCP_OFFSET_Z   -65.0     // (mm) Tool flange (bottom): -6 (caution as Z 0 posiion will crash second linkage to the floor, -35 is safe for testing with no tool), extruder tool (depends on extruder): -65.0
 
-  #define FEEDRATE_SCALING        // Convert XY feedrate from mm/s to degrees/s on the fly
-
   // Radius around the center where the arm cannot reach
   // For now use a hardcoded uniform limit, although it should be calculated, or fix a limit for each axis angle
   #define MIDDLE_DEAD_ZONE_R   100    // (mm)
@@ -1273,7 +1275,8 @@
   // Needed if the tool is not perfectly aligned to the center of the polar axis.
   #define POLAR_CENTER_OFFSET 0.0f          // (mm)
 
-  #define FEEDRATE_SCALING                  // Convert XY feedrate from mm/s to degrees/s on the fly
+  // Speed up moves that turn the table near its center, where it has to turn far for a short distance
+  #define POLAR_FEEDRATE_SCALING
 #endif
 
 //===========================================================================
