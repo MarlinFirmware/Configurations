@@ -1711,7 +1711,7 @@
 #if HAS_MARLINUI_MENU
 
   // Include a page of printer information in the LCD Main Menu
-  //#define LCD_INFO_MENU
+  #define LCD_INFO_MENU
   #if ENABLED(LCD_INFO_MENU)
     //#define LCD_PRINTER_INFO_IS_BOOTSCREEN // Show bootscreen(s) instead of Printer Info pages
     //#define BUILD_INFO_MENU_ITEM           // Add a menu item to display the build date and time
@@ -4754,8 +4754,14 @@
      *   M587                       ; Report the current network
      *   M587 S"MyNetwork" P"pass"  ; Join a network (needs GCODE_QUOTED_STRINGS)
      *   M587 A1                    ; Host an access point instead
+     *
+     * G-code ends a line at the first '*', so a network name or password that
+     * contains one can't be set with M587. Use WIFI_SSID / WIFI_PWD for those.
      */
     //#define MKS_WIFI_AP_MODE      // Host WIFI_SSID as an access point instead of joining it
+    //#define MKS_WIFI_SHOW_MAC     // Show the module's MAC address in M587 and the LCD info screen.
+                                    // Needs module firmware that reports it, from the link above.
+    //#define MKS_WIFI_INFO_TIMEOUT 60000 // (ms) Time the "WiFi Module" info screen stays open. Default: LCD_TIMEOUT_TO_STATUS
 
   #else
     /**
