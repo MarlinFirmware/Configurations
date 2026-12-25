@@ -236,7 +236,7 @@ Do this before the first `G28`. If Marlin can't read the sensor the bed can cras
 
 This affects some boards with the Z sensor on pin `PA14`. Try these in order, repeating the check from a cold power-up each time:
 
-1. In `Configuration.h` enable `ENDSTOPPULLUP_ZMIN`. (`ENDSTOPPULLUP_ZMIN_PROBE` has no effect here because the probe uses the Z endstop pin.)
+1. In `Configuration.h` make sure `ENDSTOPPULLUP_ZMIN` is enabled. It's on in the current X5SA configuration, but older versions left it off. (`ENDSTOPPULLUP_ZMIN_PROBE` has no effect here because the probe uses the Z endstop pin.)
 2. With `BOARD_CHITU3D_V5`, build the `chitu_v5_gpio_init` environment instead of `chitu_f103`. The firmware file will be `.pio/build/chitu_v5_gpio_init/update.cbd`.
 
 ### `z_min` never changes
