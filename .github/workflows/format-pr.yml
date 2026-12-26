@@ -39,7 +39,19 @@ jobs:
     timeout-minutes: 15
 
     steps:
+    # The build can fail for other reasons. There is only an artifact if the alignment check failed.
+    - name: Check for a formatting failure
+      id: artifact
+      env:
+        GH_TOKEN: ${{ github.token }}
+        RUN_ID: ${{ github.event.workflow_run.id }}
+      run: |
+        COUNT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=format-needed" --jq .total_count)
+        [[ $COUNT != 0 ]] || echo "The comment alignment is OK. Nothing to suggest."
+        echo "count=$COUNT" >>"$GITHUB_OUTPUT"
+
     - name: Get the PR number
+      if: steps.artifact.outputs.count != '0'
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
       with:
         name: format-needed
@@ -47,6 +59,7 @@ jobs:
         github-token: ${{ github.token }}
 
     - name: Validate the PR number
+      if: steps.artifact.outputs.count != '0'
       id: pr
       run: |
         # The artifact comes from the PR, so treat it as untrusted
@@ -55,12 +68,14 @@ jobs:
         echo "number=$N" >>$GITHUB_OUTPUT
 
     - name: Check out the trusted formatter
+      if: steps.artifact.outputs.count != '0'
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         ref: import-2.1.x
         path: trusted
 
     - name: Format the changed configs and commit the fix to a branch here
+      if: steps.artifact.outputs.count != '0'
       id: branch
       env:
         GH_TOKEN: ${{ github.token }}
