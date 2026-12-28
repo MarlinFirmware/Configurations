@@ -1209,8 +1209,6 @@
   #define TPARA_TCP_OFFSET_Y     0.0     // (mm)
   #define TPARA_TCP_OFFSET_Z   -65.0     // (mm) Tool flange (bottom): -6 (caution as Z 0 posiion will crash second linkage to the floor, -35 is safe for testing with no tool), extruder tool (depends on extruder): -65.0
 
-  #define FEEDRATE_SCALING        // Convert XY feedrate from mm/s to degrees/s on the fly
-
   // Radius around the center where the arm cannot reach
   // For now use a hardcoded uniform limit, although it should be calculated, or fix a limit for each axis angle
   #define MIDDLE_DEAD_ZONE_R   100    // (mm)
@@ -1269,7 +1267,8 @@
   // Needed if the tool is not perfectly aligned to the center of the polar axis.
   #define POLAR_CENTER_OFFSET 0.0f          // (mm)
 
-  #define FEEDRATE_SCALING                  // Convert XY feedrate from mm/s to degrees/s on the fly
+  // Speed up moves that turn the table near its center, where it has to turn far for a short distance
+  #define POLAR_FEEDRATE_SCALING
 #endif
 
 //===========================================================================
@@ -1284,7 +1283,7 @@
   // Disable ENDSTOPPULLUPS to set pullups individually
   //#define ENDSTOPPULLUP_XMIN
   //#define ENDSTOPPULLUP_YMIN
-  //#define ENDSTOPPULLUP_ZMIN
+  #define ENDSTOPPULLUP_ZMIN
   //#define ENDSTOPPULLUP_IMIN
   //#define ENDSTOPPULLUP_JMIN
   //#define ENDSTOPPULLUP_KMIN
