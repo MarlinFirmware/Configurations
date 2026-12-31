@@ -9,6 +9,7 @@ Pre-tested Configurations for Marlin Firmware. Links below… To get pre-built f
 
 Version|Link|Download
 ---|---|---
+2.1.3.1|([Browse](//github.com/MarlinFirmware/Configurations/tree/release-2.1.3.1))|([Download ZIP](//github.com/MarlinFirmware/Configurations/archive/release-2.1.3.1.zip))
 2.1.3|([Browse](//github.com/MarlinFirmware/Configurations/tree/release-2.1.3))|([Download ZIP](//github.com/MarlinFirmware/Configurations/archive/release-2.1.3.zip))
 
 ### 2.1.2.x - Previous Release
