@@ -342,73 +342,30 @@
 #endif
 
 /**
- * Switching Toolhead - Manual
+ * Manual Switching Toolhead
  *
- * Support for manual swapping of toolheads, such as the
- * Wham Bam MUTANT. Toolheads are manually docked/locked,
- * and all use the same heater/sensor pins when switched.
+ * Support for toolheads swapped by hand, such as the Wham Bam MUTANT or BTT Hermit Crab.
+ * All tools use the same connections: the E0 stepper, and the heater and sensor of hotend 0.
  *
- * !! TOOL TYPE ORDERING MATTERS !!
- *  1. Hotends (Set TEMP_SENSOR_n)
- *  2. Non-Hotend Extruder (no TEMP_SENSOR)
- *  3. Unpowered
- *  4. Laser/Spindle
+ * Use T<n> or the Tool Change menu to change tools. Marlin turns off the hotend and waits for
+ * the new tool to be mounted. Use 'T<n> S1' to set the tool that is already mounted.
  *
- * You may also desire to enable/check the following:
- *  - HOTEND_OFFSET_[XYZ]
- *  - Tool Change settings in Configuration_adv.h
+ * Tools with a hotend come first. Set EXTRUDERS to the number of these, and TEMP_SENSOR_[n] for
+ * each one. The rest are tools without a hotend, such as a pen.
+ *
+ * See also HOTEND_OFFSET_[XYZ] and the Tool Change settings in Configuration_adv.h.
+ * Use TOOLCHANGE_PARK to park the carriage for the change.
  */
 //#define MANUAL_SWITCHING_TOOLHEAD
 #if ENABLED(MANUAL_SWITCHING_TOOLHEAD)
-  /**
-   * Number of tools that are being set up. The type of tool (e.g., hotend, unpowered tool)
-   * depends on a TEMP_SENSOR_n being defined for each tool. Hotends must come first,
-   * so start with TEMP_SENSOR_0.
-   *
-   * Don't include a laser/spindle in this total; enable MAN_ST_CUTTER to put the cutter last.
-   */
-  #define MAN_ST_NUM_TOOLS 4
+  #define MAN_ST_NUM_TOOLS 2            // Total number of tools, with and without a hotend
 
-  /**
-   * Hotend / Extruder Setup
-   * By default the toolchange code assumes all hotends share a single extruder (e.g., in a Bowden setup).
-   * Enable this option if all hotends have their own direct drive extruders.
-   * If this is used, also consider enabling:
-   *  - DISTINCT_E_FACTORS and related settings
-   *  - PID_PARAMS_PER_HOTEND
-   */
-  //#define MAN_ST_DIRECT_DRIVE
+  //#define TOOL_NAME_0 "Hotend 1"      // Names to show on the LCD, up to TOOL_NAME_7
+  //#define TOOL_NAME_1 "Hotend 2"
 
-  // TODO: Extra Extruders; use these for extruder-only tools, such as cake/frosting/clay extruders.
-  //#define MAN_ST_EXTRA_EXTRUDERS 0
-
-  /**
-   * TODO: Enable the LASER/SPINDLE tool. Can use LASER/SPINDLE_FEATURE or a fan-PWM based laser.
-   * Always the last tool. Cannot be used if MAN_ST_NUM_TOOLS > 7.
-   */
-  //#define MAN_ST_CUTTER
-
-  /**
-   * Define the names of Hotends/Unpowered tools. Optional.
-   * Default to "Hotend #"/"Tool #" as appropriate.
-   */
-  //#define TOOL_NAME_0 "Tool 0"
-  //#define TOOL_NAME_1 "Tool 1"
-  //#define TOOL_NAME_2 "Tool 2"
-  //#define TOOL_NAME_3 "Tool 3"
-  //#define TOOL_NAME_4 "Tool 4"
-  //#define TOOL_NAME_5 "Tool 5"
-  //#define TOOL_NAME_6 "Tool 6"
-  //#define TOOL_NAME_7 "Tool 7"
-
-  // TODO: Display a menu prompting you to select the inserted toolhead at boot.
-  //#define MAN_ST_BOOT_MENU
-
-  // Keep the selected tool in EEPROM. Must be committed/saved with M500 like other settings.
-  #define MAN_ST_EEPROM_STORAGE
+  #define MAN_ST_EEPROM_STORAGE         // Save the mounted tool with M500
   #if ENABLED(MAN_ST_EEPROM_STORAGE)
-    // Auto-save EEPROM on toolchange. Warning: this will save ALL settings.
-    //#define MAN_ST_EEPROM_AUTOSAVE
+    //#define MAN_ST_EEPROM_AUTOSAVE    // Save after every tool change. This saves ALL settings.
   #endif
 #endif // MANUAL_SWITCHING_TOOLHEAD
 
@@ -422,6 +379,10 @@
 #if ENABLED(SERVO_SWITCHING_TOOLHEAD)
   #define SST_SERVO_NR       2         // Index of the servo connector
   #define SST_SERVO_ANGLES { 0, 180 }  // (degrees) Angles for Lock, Unlock
+  //#define SWITCHING_TOOLHEAD_Z_POS  100 // (mm) Z position of the docks, for printers where the toolhead moves in Z.
+                                       // Leave disabled if the bed moves in Z.
+  //#define SWITCHING_TOOLHEAD_Z_CLEAR 60 // (mm) Lower the tools into the docks from above. Z distance above the docks
+                                       // for unobstructed X moves. Requires SWITCHING_TOOLHEAD_Z_POS.
 #endif
 
 /**
@@ -432,7 +393,7 @@
  */
 //#define MAGNETIC_SWITCHING_TOOLHEAD
 #if ENABLED(MAGNETIC_SWITCHING_TOOLHEAD)
-  #define MAG_ST_Y_RELEASE              5   // (mm) Security distance Y axis
+  #define MAG_ST_Y_RELEASE              5   // (mm) Security distance Y axis, from the dock toward the work area
   #define MAG_ST_X_SECURITY   { 90, 150 }   // (mm) Security distance X axis (T0,T1)
   //#define MAG_ST_PRIME_BEFORE_REMOVE      // Prime the nozzle before release from the dock
   #if ENABLED(MAG_ST_PRIME_BEFORE_REMOVE)
@@ -459,18 +420,10 @@
  * Common Switching Toolhead settings
  */
 #if ANY(SERVO_SWITCHING_TOOLHEAD, MAGNETIC_SWITCHING_TOOLHEAD, ELECTROMAGNETIC_SWITCHING_TOOLHEAD)
-  #define SWITCHING_TOOLHEAD_Y_POS        235     // (mm) Y position of the toolhead dock
-  #define SWITCHING_TOOLHEAD_Y_SECURITY    10     // (mm) Security distance Y axis
-  #define SWITCHING_TOOLHEAD_Y_CLEAR       60     // (mm) Minimum distance from dock for unobstructed X axis
+  #define SWITCHING_TOOLHEAD_Y_POS        235     // (mm) Y position of the toolhead dock. The docks are at the low-Y end if this is in the lower half of the Y travel, else at the high-Y end.
+  #define SWITCHING_TOOLHEAD_Y_SECURITY    10     // (mm) Security distance Y axis, from the dock toward the work area
+  #define SWITCHING_TOOLHEAD_Y_CLEAR       60     // (mm) Minimum distance from dock (toward the work area) for unobstructed X axis
   #define SWITCHING_TOOLHEAD_X_POS   { 215, 0 }   // (mm) X positions for parking the extruders
-  #define SWITCHING_TOOLHEAD_Y_POS          235         // (mm) Y position of the toolhead dock. The docks are at the low-Y end if this is in the lower half of the Y travel, else at the high-Y end.
-  #define SWITCHING_TOOLHEAD_Y_SECURITY      10         // (mm) Security distance Y axis, from the dock toward the work area
-  #define SWITCHING_TOOLHEAD_Y_CLEAR         60         // (mm) Minimum distance from dock (toward the work area) for unobstructed X axis
-    //#define SWITCHING_TOOLHEAD_Z_POS      100         // (mm) Z position of the docks, for printers where the toolhead moves in Z.
-                                                      // Leave disabled if the bed moves in Z.
-    //#define SWITCHING_TOOLHEAD_Z_CLEAR     60         // (mm) Lower the tools into the docks from above. Z distance above the docks
-                                                      // for unobstructed X moves. Requires SWITCHING_TOOLHEAD_Z_POS.
-    #define SWITCHING_TOOLHEAD_Y_RELEASE      5         // (mm) Security distance Y axis, from the dock toward the work area
 #endif
 
 /**
@@ -488,18 +441,20 @@
   //#define DIRECT_MIXING_IN_G1    // Allow ABCDHI mix factors in G1 movement commands
   //#define GRADIENT_MIX           // Support for gradient mixing with M166 and LCD
   //#define MIXING_PRESETS         // Assign 8 default V-tool presets for 2 or 3 MIXING_STEPPERS
+  //#define MIXING_VTOOLS_IN_EEPROM // Save V-tool mixes with M500, report with M503 and M163 (Requires EEPROM_SETTINGS)
+  //#define MIXING_LOCK_SINGLE_VTOOLS // Keep the first MIXING_STEPPERS V-tools as single filaments. M164 and the LCD can't change them.
   #if ENABLED(GRADIENT_MIX)
     //#define GRADIENT_VTOOL       // Add M166 T to use a V-tool index as a Gradient alias
+    //#define GRADIENT_MIX_IN_EEPROM // Save the Gradient Mix with M500, report with M503 (Requires EEPROM_SETTINGS)
   #endif
 #endif
 
-// Offset of additional tools, from tool 0. Uncomment if using more than one tool,
-// and relying on firmware to position when changing.
-// The first offset has to be X=0, Y=0 for the extruder 0 hotend (default extruder).
+// Offset of the extruders (uncomment if using more than one and relying on firmware to position when changing).
+// The offset has to be X=0, Y=0 for the extruder 0 hotend (default extruder).
 // For the other hotends it is their distance from the extruder 0 hotend.
-//#define HOTEND_OFFSET_X { 0.0, 20.00, -11.0 }  // (mm) relative X-offset for each nozzle
-//#define HOTEND_OFFSET_Y { 0.0,  5.00,  16.0 }  // (mm) relative Y-offset for each nozzle
-//#define HOTEND_OFFSET_Z { 0.0,  0.00,   0.3 }  // (mm) relative Z-offset for each nozzle
+//#define HOTEND_OFFSET_X { 0.0, 20.00 } // (mm) relative X-offset for each nozzle
+//#define HOTEND_OFFSET_Y { 0.0, 5.00 }  // (mm) relative Y-offset for each nozzle
+//#define HOTEND_OFFSET_Z { 0.0, 0.00 }  // (mm) relative Z-offset for each nozzle
 
 // @section multi-material
 
@@ -1141,6 +1096,39 @@
   #define POLARGRAPH_MAX_BELT_LEN  1035.0 // (mm) Belt length at full extension. Override with M665 H.
   #define DEFAULT_SEGMENTS_PER_SECOND 5   // Move segmentation based on duration
   #define PEN_UP_DOWN_MENU                // Add "Pen Up" and "Pen Down" to the MarlinUI menu
+#endif
+
+// @section plotter
+
+// Pen lift servo angles, used by PEN_UP_DOWN_MENU and PEN_CHANGER
+//#define PEN_UP_ANGLE   90               // (degrees)
+//#define PEN_DOWN_ANGLE 50               // (degrees)
+
+/**
+ * Pen Changer for plotters with CoreXY or Cartesian motion
+ *
+ * Pens wait in a passive dock at one side of the machine. The pen lift servo works
+ * the latch: lower to pick up a pen, raise all the way to let one go.
+ *
+ *   T0-T<n>  Change pens    T-1  Dock the pen    T<n> S1  The carriage holds pen <n>
+ *   M218     Set pen tip offsets
+ *
+ * Requires EXTRUDERS 0, a servo, and SERVO_DELAY long enough for the lift to move.
+ * XY must be homed before pens can be changed. So that G28 can't run into the pens, the dock axis
+ * must home away from the dock and home first (HOME_Y_BEFORE_X for a Y dock), with no QUICK_HOME.
+ */
+//#define PEN_CHANGER
+#if ENABLED(PEN_CHANGER)
+  #define PEN_CHANGER_PENS          8
+  #define PEN_CHANGER_SERVO_NR      0     // Index of the pen lift servo
+  #define PEN_CHANGER_ENGAGE_ANGLE  168   // (degrees) Lowered, to latch onto a docked pen
+  #define PEN_CHANGER_RELEASE_ANGLE 95    // (degrees) Raised all the way, to unlatch
+  #define PEN_CHANGER_DOCK_AXIS     Y     // Axis that moves into the dock, X or Y
+  #define PEN_CHANGER_DOCK_POS      0     // (mm) Carriage position on DOCK_AXIS when seated in the dock
+  #define PEN_CHANGER_SLOT_POS      { 25, 50, 75, 100, 125, 150, 175, 200 } // (mm) Pen positions on the other axis
+  #define PEN_CHANGER_CLEARANCE     30    // (mm) Distance from the dock where the carriage can pass docked pens
+  #define PEN_CHANGER_FEEDRATE      6000  // (mm/min) Travel to and from the dock
+  #define PEN_CHANGER_DOCK_FEEDRATE 1200  // (mm/min) Into and out of the dock
 #endif
 
 // @section pancakebot
@@ -2182,7 +2170,11 @@
 #endif
 
 #if ANY(MIN_SOFTWARE_ENDSTOPS, MAX_SOFTWARE_ENDSTOPS)
-  //#define SOFT_ENDSTOPS_MENU_ITEM  // Enable/Disable software endstops from the LCD
+  //#define SOFT_ENDSTOPS_MENU_ITEM              // Enable/Disable software endstops from the LCD
+  //#define SOFT_ENDSTOPS_REPORT_CLAMP           // Report on serial when software endstops shorten a move
+  #if ENABLED(SOFT_ENDSTOPS_REPORT_CLAMP)
+    //#define SOFT_ENDSTOPS_REPORT_CLAMP_STATUS  // Also show it on the LCD status line
+  #endif
 #endif
 
 /**

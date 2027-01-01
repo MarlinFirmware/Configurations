@@ -1118,10 +1118,10 @@
    * Orientation for the automatically-calculated probe positions.
    * Override Z stepper align points with 'M422 S<index> X<pos> Y<pos>'
    *
-   * 2 Steppers:  (0)     (1)
-   *               |       |   2   |
-   *               | 1   2 |       |
-   *               |       |   1   |
+   * 2 Steppers:  (0)     (1)     (2)     (3)
+   *               |       |   2   |       |   1   |
+   *               | 1   2 |       | 2   1 |       |
+   *               |       |   1   |       |   2   |
    *
    * 3 Steppers:  (0)     (1)     (2)     (3)
    *               |   3   | 1     | 2   1 |     2 |
@@ -1917,6 +1917,7 @@
 
   //#define SD_IGNORE_AT_STARTUP            // Don't mount the SD card when starting up
   //#define SDCARD_READONLY                 // Read-only SD card (to save over 2K of flash)
+  //#define MEDIA_FORMAT                    // Format the selected media as FAT32 with 'M50 F'. All files are lost.
 
   //#define GCODE_REPEAT_MARKERS            // Enable G-code M808 to set repeat markers and do looping
 
@@ -2700,6 +2701,12 @@
 // @section probes
 
 /**
+ * Explain probe failures in plain English, e.g., "Probe: Triggered at Z9.80 before reaching the bed..."
+ * Prints the reason and what to check when probing fails, without enabling DEBUG_LEVELING_FEATURE.
+ */
+//#define EXPLAIN_PROBE_FAILURES
+
+/**
  * Thermal Probe Compensation
  *
  * Adjust probe measurements to compensate for distortion associated with the temperature
@@ -3069,9 +3076,6 @@
     //#define EVENT_GCODE_AFTER_TOOLCHANGE "G12X"   // Extra G-code to run after tool-change
   #endif
 
-  // Always switch to T0 when homing; comment out to disable.
-  #define TOOLCHANGE_HOMING_USE_T0
-
   /**
    * Extra G-code to run while executing tool-change commands. Can be used to use an additional
    * stepper motor (e.g., I axis in Configuration.h) to drive the tool-changer.
@@ -3160,7 +3164,7 @@
 
   /**
    * Position to park head during tool change.
-   * Doesn't apply to MANUAL_SWITCHING_TOOLHEAD, SERVO_SWITCHING_TOOLHEAD, DUAL_X_CARRIAGE, or PARKING_EXTRUDER
+   * Doesn't apply to SERVO_SWITCHING_TOOLHEAD, DUAL_X_CARRIAGE, or PARKING_EXTRUDER
    */
   //#define TOOLCHANGE_PARK
   #if ENABLED(TOOLCHANGE_PARK)
