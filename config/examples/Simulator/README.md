@@ -14,6 +14,7 @@ The two files in this folder are the general-purpose simulator configuration. Ea
 | `Toolchanger` | Four tools with `MAGNETIC_SWITCHING_TOOLHEAD`, docked at the rear |
 | `Plotter XY` | Cartesian, with a pen on a servo |
 | `Plotter XY 4 Pens` | The same with a pen for each of `T0` to `T3` |
+| `Plotter CoreXY Pen Changer` | CoreXY, 118 × 140 mm, with `PEN_CHANGER` and eight pens in a dock on the right. Needs a MarlinSimUI with the pen changer dock |
 | `Plotter Hanging` | `POLARGRAPH`, based on the Polargraph example |
 | `Plotter Polar` | `POLAR`, with a pen on a servo |
 
