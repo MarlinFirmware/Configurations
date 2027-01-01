@@ -23,9 +23,9 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define BLUER_TMC2209 // Enable for the TMC2209 driver version
-//#define USE_BLTOUCH // Enable if you want to use BLTOUCH
-//#define MKS_13        // Enable for MKS 1.3 board with soldered TMC2225 drivers
+//#define OPTION_BLUER_TMC2209 // Enable for the TMC2209 driver version
+//#define OPTION_USE_BLTOUCH // Enable if you want to use BLTOUCH
+//#define OPTION_MKS_13        // Enable for MKS 1.3 board with soldered TMC2225 drivers
 
 /**
  * Configuration.h
@@ -74,7 +74,7 @@
 
 // Choose the name from boards.h that matches your setup
 #ifndef MOTHERBOARD
-  #if ENABLED(MKS_13)
+  #if ENABLED(OPTION_MKS_13)
     #define MOTHERBOARD BOARD_MKS_ROBIN_NANO_V1_3_F4
   #else
     #define MOTHERBOARD BOARD_MKS_ROBIN_NANO
@@ -178,14 +178,14 @@
  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC2240', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
  */
-#if ENABLED(BLUER_TMC2209)
+#if ENABLED(OPTION_BLUER_TMC2209)
   #define BASE_DRIVER_TYPE TMC2209_STANDALONE
 #else
   #define BASE_DRIVER_TYPE TMC2208_STANDALONE
 #endif
 #define X_DRIVER_TYPE BASE_DRIVER_TYPE
 #define Y_DRIVER_TYPE BASE_DRIVER_TYPE
-#if ENABLED(MKS_13)
+#if ENABLED(OPTION_MKS_13)
   #define Z_DRIVER_TYPE BASE_DRIVER_TYPE
 #else
   #define Z_DRIVER_TYPE A4988
@@ -201,7 +201,7 @@
 //#define U_DRIVER_TYPE  A4988
 //#define V_DRIVER_TYPE  A4988
 //#define W_DRIVER_TYPE  A4988
-#if ENABLED(MKS_13)
+#if ENABLED(OPTION_MKS_13)
   #define E0_DRIVER_TYPE BASE_DRIVER_TYPE
 #else
   #define E0_DRIVER_TYPE A4988
@@ -1375,7 +1375,7 @@
 #define X_MAX_ENDSTOP_HIT_STATE LOW
 #define Y_MIN_ENDSTOP_HIT_STATE LOW
 #define Y_MAX_ENDSTOP_HIT_STATE LOW
-#define Z_MIN_ENDSTOP_HIT_STATE LOW
+#define Z_MIN_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
 #define Z_MAX_ENDSTOP_HIT_STATE LOW
 #define I_MIN_ENDSTOP_HIT_STATE HIGH
 #define I_MAX_ENDSTOP_HIT_STATE HIGH
@@ -1389,7 +1389,7 @@
 #define V_MAX_ENDSTOP_HIT_STATE HIGH
 #define W_MIN_ENDSTOP_HIT_STATE HIGH
 #define W_MAX_ENDSTOP_HIT_STATE HIGH
-#define Z_MIN_PROBE_ENDSTOP_HIT_STATE TERN(USE_BLTOUCH, HIGH, LOW)
+#define Z_MIN_PROBE_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
 
 // Enable this feature if all enabled endstop pins are interrupt-capable.
 // This will remove the need to poll the interrupt pins, saving many CPU cycles.
@@ -1437,7 +1437,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(BLUER_TMC2209)
+#if ENABLED(OPTION_BLUER_TMC2209)
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 415 }
 #else
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 160, 160, 400, 415 }
@@ -1556,7 +1556,7 @@
  * The probe replaces the Z-MIN endstop and is used for Z homing.
  * (Automatically enables USE_PROBE_FOR_Z_HOMING.)
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
 #endif
 
@@ -1625,7 +1625,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define BLTOUCH
 #endif
 
@@ -1990,7 +1990,7 @@
 // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
 #define INVERT_X_DIR false
 #define INVERT_Y_DIR false
-#if ENABLED(BLUER_TMC2209)
+#if ENABLED(OPTION_BLUER_TMC2209)
   #define INVERT_Z_DIR false
 #else
   #define INVERT_Z_DIR true
@@ -2003,7 +2003,7 @@
 //#define INVERT_W_DIR false
 
 // For direct drive extruder v9 set to true, for geared extruder set to false.
-#if ENABLED(BLUER_TMC2209)
+#if ENABLED(OPTION_BLUER_TMC2209)
   #define INVERT_E0_DIR false
 #else
   #define INVERT_E0_DIR true
@@ -2296,7 +2296,7 @@
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
 //#define AUTO_BED_LEVELING_UBL
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define AUTO_BED_LEVELING_BILINEAR
 #else
   #define MESH_BED_LEVELING
@@ -2540,7 +2540,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_SAFE_HOMING
 #endif
 
@@ -2844,7 +2844,7 @@
  *
  * View the current statistics with M78.
  */
-#if DISABLED(MKS_13)
+#if DISABLED(OPTION_MKS_13)
   #define PRINTCOUNTER
 #endif
 #if ENABLED(PRINTCOUNTER)

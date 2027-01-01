@@ -2535,7 +2535,7 @@
 
   //#define BABYSTEP_DISPLAY_TOTAL          // Display total babysteps since last G28
 
-  #if ANY(SOVOL_FIXED_PROBE, SV01_3DTOUCH)
+  #if ANY(OPTION_SOVOL_FIXED_PROBE, OPTION_SV01_3DTOUCH)
     #define BABYSTEP_ZPROBE_OFFSET          // Combine M851 Z and Babystepping
   #endif
 

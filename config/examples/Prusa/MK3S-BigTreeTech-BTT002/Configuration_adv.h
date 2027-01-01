@@ -2707,7 +2707,7 @@
  * Use M871 to set temperature/offset values manually.
  * For more details see https://marlinfw.org/docs/features/probe_temp_compensation.html
  */
-#if DISABLED(SUPERPINDA)
+#if DISABLED(OPTION_SUPERPINDA)
   #define PTC_PROBE    // Compensate based on probe temperature
 #endif
 #define PTC_BED        // Compensate based on bed temperature
@@ -3415,7 +3415,7 @@
 
   #if AXIS_IS_TMC_CONFIG(E0)
     #define E0_CURRENT      550
-    #if ENABLED(GEARBOX_BEAR)
+    #if ENABLED(OPTION_GEARBOX_BEAR)
       #define E0_MICROSTEPS    16
     #else
       #define E0_MICROSTEPS    32

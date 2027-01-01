@@ -23,9 +23,9 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define I3MEGA_PRO_STOCK
-//#define USE_BLTOUCH
-//#define I3MEGA_HAS_TMC2208
+//#define OPTION_I3MEGA_PRO_STOCK // Enable for the stock i3 Mega Pro
+//#define OPTION_USE_BLTOUCH // Enable for an installed BLTouch
+//#define OPTION_I3MEGA_HAS_TMC2208 // Enable for TMC2208 drivers
 
 /**
  * Configuration.h
@@ -84,13 +84,13 @@
  * The new version is to be identified by a "TRIGORILLA1.1" lettering
  * on the upper left of the PCB silkscreen.
  */
-#define TRIGORILLA_VERSION 0
+#define OPTION_TRIGORILLA_VERSION 0 // :{0:'Trigorilla', 1:'Trigorilla v1.1'} Board version
 
 // i3 Mega remaps some Trigorilla 1.4 pins
 #define TRIGORILLA_MAPPING_I3MEGA
 
 // Choose the name from boards.h that matches your setup
-#if TRIGORILLA_VERSION == 1
+#if OPTION_TRIGORILLA_VERSION == 1
   #define MOTHERBOARD BOARD_TRIGORILLA_14_11
 #else
   #define MOTHERBOARD BOARD_TRIGORILLA_14
@@ -171,7 +171,10 @@
 /**
  * Some Anycubic machines have Z1 and Z2 swapped to save on wiring.
  */
-//#define SWAP_Z_MOTORS
+//#define OPTION_SWAP_Z_MOTORS // Enable for a machine with Z1 and Z2 swapped
+#if ENABLED(OPTION_SWAP_Z_MOTORS)
+  #define SWAP_Z_MOTORS // Used by the board pins
+#endif
 
 // Name displayed in the LCD "Ready" message and Info menu
 #define CUSTOM_MACHINE_NAME "Anycubic i3"
@@ -198,12 +201,12 @@
  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC2240', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
  */
-#if ENABLED(I3MEGA_PRO_STOCK)
+#if ENABLED(OPTION_I3MEGA_PRO_STOCK)
   #define X_DRIVER_TYPE TMC2208_STANDALONE
   #define Y_DRIVER_TYPE TMC2208_STANDALONE
   #define ELSE_DRIVER_TYPE A4988
 #else
-  #if ENABLED(I3MEGA_HAS_TMC2208)
+  #if ENABLED(OPTION_I3MEGA_HAS_TMC2208)
     #define ELSE_DRIVER_TYPE TMC2208_STANDALONE
   #else
     #define ELSE_DRIVER_TYPE A4988
@@ -1405,7 +1408,7 @@
 #define V_MAX_ENDSTOP_HIT_STATE HIGH
 #define W_MIN_ENDSTOP_HIT_STATE HIGH
 #define W_MAX_ENDSTOP_HIT_STATE HIGH
-#define Z_MIN_PROBE_ENDSTOP_HIT_STATE TERN(USE_BLTOUCH, HIGH, LOW)
+#define Z_MIN_PROBE_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
 
 // Enable this feature if all enabled endstop pins are interrupt-capable.
 // This will remove the need to poll the interrupt pins, saving many CPU cycles.
@@ -1453,7 +1456,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(I3MEGA_PRO_STOCK)
+#if ENABLED(OPTION_I3MEGA_PRO_STOCK)
   // Mega Pro has DDB geared extruder
   // Anycubic stock firmware defaults E0 steps to 384, but this is WAY out
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 410 }
@@ -1613,7 +1616,7 @@
  * Use G29 repeatedly, adjusting the Z height at each point with movement commands
  * or (with LCD_BED_LEVELING) the LCD controller.
  */
-#if DISABLED(USE_BLTOUCH)
+#if DISABLED(OPTION_USE_BLTOUCH)
   #define PROBE_MANUALLY
 #endif
 
@@ -1643,7 +1646,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define BLTOUCH
 #endif
 
@@ -1938,7 +1941,7 @@
 //#define PROBE_OFFSET_ZMAX  20   // (mm)
 
 // Enable the M48 repeatability test to test probe accuracy
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_MIN_PROBE_REPEATABILITY_TEST
 #endif
 
@@ -2008,7 +2011,7 @@
 // @section stepper drivers
 
 // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
-#if ENABLED(I3MEGA_PRO_STOCK)
+#if ENABLED(OPTION_I3MEGA_PRO_STOCK)
   #define INVERT_X_DIR false // Mega Pro stock configuration has TMC2208 on X/Y
   #define INVERT_Y_DIR true  // with non-reversed connectors
 #else
@@ -2312,11 +2315,11 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define AUTO_BED_LEVELING_BILINEAR
 #endif
 //#define AUTO_BED_LEVELING_UBL
-#if DISABLED(USE_BLTOUCH)
+#if DISABLED(OPTION_USE_BLTOUCH)
   #define MESH_BED_LEVELING
 #endif
 
@@ -3576,7 +3579,7 @@
 #if ENABLED(ANYCUBIC_LCD_I3MEGA)
   #define LCD_SERIAL_PORT 3
   #define ANYCUBIC_LCD_DEBUG
-  #if ENABLED(I3MEGA_PRO_STOCK)
+  #if ENABLED(OPTION_I3MEGA_PRO_STOCK)
     #define ANYCUBIC_LCD_GCODE_EXT  // Mega Pro contains a DGUS clone TFT that requires .gcode extension
   #endif
 #endif

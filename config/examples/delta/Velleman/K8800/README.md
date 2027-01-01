@@ -50,7 +50,7 @@ Also:
 
 ## Leveling Options
 
-Choose bed leveling at the top of `Configuration.h` with either `K8800_UBL` or `K8800_BILINEAR`.
+Choose bed leveling at the top of `Configuration.h` with either `OPTION_K8800_UBL` or `OPTION_K8800_BILINEAR`.
 
 Bilinear Leveling uses the same approach as the original firmware, with the advantage of being able to work with the same K8800 profile shipped with Cura.
 

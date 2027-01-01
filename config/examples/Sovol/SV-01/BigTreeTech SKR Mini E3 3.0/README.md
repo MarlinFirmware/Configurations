@@ -5,5 +5,5 @@ The probe is configured to use the Z endstop port on the board.
 
 ### Probe and Offsets
 
-- Enable the `SOVOL_FIXED_PROBE` option for a `FIXED_MOUNTED_PROBE`.
+- Enable the `OPTION_SOVOL_FIXED_PROBE` option for a `FIXED_MOUNTED_PROBE`.
 - You'll need to to adjust the `NOZZLE_TO_PROBE_OFFSET` values according to your probe's mounting location.

@@ -23,9 +23,9 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define SAPPHIRE_PLUS_MKS_UI
-//#define USE_BLTOUCH
-//#define SAPPHIRE_PLUS_TMC_UART
+//#define OPTION_SAPPHIRE_PLUS_MKS_UI // Enable for the MKS UI instead of the Marlin touch UI
+//#define OPTION_USE_BLTOUCH // Enable for an installed BLTouch
+//#define OPTION_SAPPHIRE_PLUS_TMC_UART // Enable for TMC UART on the X, Y and E steppers
 
 /**
  * Configuration.h
@@ -112,7 +112,7 @@
  * ESP3D_WIFISUPPORT requires a serial port set to -3, which carries G-code from ESP3D to Marlin.
  * :[-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
  */
-#if DISABLED(SAPPHIRE_PLUS_TMC_UART)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_TMC_UART)
   #define SERIAL_PORT_2 1
 #endif
 //#define BAUDRATE_2 250000   // :[2400, 9600, 19200, 38400, 57600, 115200, 250000, 500000, 1000000] Enable to override BAUDRATE
@@ -176,8 +176,8 @@
  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC2240', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
  */
-#define X_DRIVER_TYPE  TERN(SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
-#define Y_DRIVER_TYPE  TERN(SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
+#define X_DRIVER_TYPE  TERN(OPTION_SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
+#define Y_DRIVER_TYPE  TERN(OPTION_SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
 #define Z_DRIVER_TYPE  A4988
 //#define X2_DRIVER_TYPE A4988
 //#define Y2_DRIVER_TYPE A4988
@@ -190,7 +190,7 @@
 //#define U_DRIVER_TYPE  A4988
 //#define V_DRIVER_TYPE  A4988
 //#define W_DRIVER_TYPE  A4988
-#define E0_DRIVER_TYPE TERN(SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
+#define E0_DRIVER_TYPE TERN(OPTION_SAPPHIRE_PLUS_TMC_UART,TMC2208,TMC2208_STANDALONE)
 //#define E1_DRIVER_TYPE A4988
 //#define E2_DRIVER_TYPE A4988
 //#define E3_DRIVER_TYPE A4988
@@ -1358,8 +1358,8 @@
 #define X_MAX_ENDSTOP_HIT_STATE HIGH
 #define Y_MIN_ENDSTOP_HIT_STATE HIGH
 #define Y_MAX_ENDSTOP_HIT_STATE LOW
-#define Z_MIN_ENDSTOP_HIT_STATE TERN(USE_BLTOUCH, HIGH, LOW)
-#define Z_MAX_ENDSTOP_HIT_STATE TERN(USE_BLTOUCH, HIGH, LOW)
+#define Z_MIN_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
+#define Z_MAX_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
 #define I_MIN_ENDSTOP_HIT_STATE HIGH
 #define I_MAX_ENDSTOP_HIT_STATE HIGH
 #define J_MIN_ENDSTOP_HIT_STATE HIGH
@@ -1374,7 +1374,7 @@
 #define W_MAX_ENDSTOP_HIT_STATE HIGH
 #define Z_MIN_PROBE_ENDSTOP_HIT_STATE HIGH
 
-#if ENABLED(SAPPHIRE_PLUS_TMC_UART)
+#if ENABLED(OPTION_SAPPHIRE_PLUS_TMC_UART)
 #define X_SERIAL_TX_PIN                   PA9   // Wifi TX
 #define X_SERIAL_RX_PIN                   PA9
 #define Y_SERIAL_TX_PIN                   PA10  // Wifi RX
@@ -1616,7 +1616,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define BLTOUCH
 #endif
 
@@ -1807,7 +1807,7 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   // https://www.thingiverse.com/thing:4361883
   #define NOZZLE_TO_PROBE_OFFSET { 0, -42.0, -2.94 }
 #else
@@ -1916,7 +1916,7 @@
 //#define PROBE_OFFSET_ZMAX  20   // (mm)
 
 // Enable the M48 repeatability test to test probe accuracy
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_MIN_PROBE_REPEATABILITY_TEST
 #endif
 
@@ -2065,7 +2065,7 @@
 #define Z_MIN_POS 0
 #define X_MAX_POS X_BED_SIZE
 #define Y_MAX_POS Y_BED_SIZE
-#define Z_MAX_POS TERN(USE_BLTOUCH, 335, 340) // BLTouch needs clearance for homing
+#define Z_MAX_POS TERN(OPTION_USE_BLTOUCH, 335, 340) // BLTouch needs clearance for homing
 //#define I_MIN_POS 0
 //#define I_MAX_POS 50
 //#define J_MIN_POS 0
@@ -2139,7 +2139,7 @@
  * RAMPS-based boards use SERVO3_PIN for the first runout sensor.
  * For other boards you may need to define FIL_RUNOUT_PIN, FIL_RUNOUT2_PIN, etc.
  */
-#if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define FILAMENT_RUNOUT_SENSOR
 #endif
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)
@@ -2287,7 +2287,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define AUTO_BED_LEVELING_BILINEAR
 #else
   #define MESH_BED_LEVELING
@@ -2466,7 +2466,7 @@
  * Add a bed leveling sub-menu for ABL or MBL.
  * Include a guided procedure if manual probing is enabled.
  */
-#if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define LCD_BED_LEVELING
 #endif
 
@@ -2535,7 +2535,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_SAFE_HOMING
 #endif
 
@@ -2643,7 +2643,7 @@
 //#define DISABLE_M503        // Saves ~2700 bytes of flash. Disable for release!
 #define EEPROM_CHITCHAT       // Give feedback on EEPROM commands. Disable to save flash.
 #define EEPROM_BOOT_SILENT    // Keep M503 quiet and only give errors during first load
-#if ALL(EEPROM_SETTINGS, SAPPHIRE_PLUS_MKS_UI)
+#if ALL(EEPROM_SETTINGS, OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define EEPROM_AUTO_INIT              // Init EEPROM automatically on any errors.
   //#define EEPROM_INIT_NOW             // Init EEPROM on first boot after a new build.
   //#define EEPROM_AUTOSAVE_AFTER 5000  // (ms) Save settings this long after they're edited on a supporting LCD, once not printing.
@@ -3737,7 +3737,7 @@
  *   root of your SD card, together with the compiled firmware.
  */
 //#define TFT_CLASSIC_UI
-#if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define TFT_COLOR_UI
 #else
   #define TFT_LVGL_UI
@@ -3820,7 +3820,7 @@
 //
 // Touch Screen Settings
 //
-#if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define TOUCH_SCREEN
 #endif
 #if ENABLED(TOUCH_SCREEN)

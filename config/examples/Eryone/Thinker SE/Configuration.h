@@ -23,9 +23,9 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define USE_BLTOUCH  // Enable for an installed BLTOUCH
-//#define THINKERV2_FL  //Enable for an installed Filament runout sensor
-//#define THINKERV2_Direct //Enable for Direct drive extruder system
+//#define OPTION_USE_BLTOUCH  // Enable for an installed BLTOUCH
+//#define OPTION_THINKERV2_FL // Enable for an installed Filament runout sensor
+//#define OPTION_THINKERV2_DIRECT // Enable for Direct drive extruder system
 
 /**
  * Configuration.h
@@ -150,7 +150,7 @@
 //#define BLUETOOTH
 
 // Name displayed in the LCD "Ready" message and Info menu
-#if ANY (THINKERV2_BL, THINKERV2_FL, THINKERV2_Direct)
+#if ANY(OPTION_USE_BLTOUCH, OPTION_THINKERV2_FL, OPTION_THINKERV2_DIRECT)
     #define CUSTOM_MACHINE_NAME "THINKER SE MOD"
 #else
   #define CUSTOM_MACHINE_NAME "THINKER SE"
@@ -1360,7 +1360,7 @@
 #define X_MAX_ENDSTOP_HIT_STATE LOW
 #define Y_MIN_ENDSTOP_HIT_STATE LOW
 #define Y_MAX_ENDSTOP_HIT_STATE LOW
-#define Z_MIN_ENDSTOP_HIT_STATE TERN(USE_BLTOUCH, HIGH, LOW)
+#define Z_MIN_ENDSTOP_HIT_STATE TERN(OPTION_USE_BLTOUCH, HIGH, LOW)
 #define Z_MAX_ENDSTOP_HIT_STATE LOW
 #define I_MIN_ENDSTOP_HIT_STATE HIGH
 #define I_MAX_ENDSTOP_HIT_STATE HIGH
@@ -1374,6 +1374,7 @@
 #define V_MAX_ENDSTOP_HIT_STATE HIGH
 #define W_MIN_ENDSTOP_HIT_STATE HIGH
 #define W_MAX_ENDSTOP_HIT_STATE HIGH
+#define Z_MIN_PROBE_ENDSTOP_HIT_STATE HIGH
 
 // Enable this feature if all enabled endstop pins are interrupt-capable.
 // This will remove the need to poll the interrupt pins, saving many CPU cycles.
@@ -1433,7 +1434,7 @@
  * Override with M203
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#ifdef THINKERV2_Direct
+#ifdef OPTION_THINKERV2_DIRECT
   #define DEFAULT_MAX_FEEDRATE          { 200, 200, 35, 100 }
 #else
   #define DEFAULT_MAX_FEEDRATE          { 300, 300, 35, 25 }
@@ -1449,7 +1450,7 @@
  * Override with M201
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#ifdef THINKERV2_Direct
+#ifdef OPTION_THINKERV2_DIRECT
   #define DEFAULT_MAX_ACCELERATION      { 1000, 1000, 150, 3000 }
 #else
   #define DEFAULT_MAX_ACCELERATION      { 1500, 1500, 150, 1500 }
@@ -1468,7 +1469,7 @@
  *   M204 R    Retract Acceleration
  *   M204 T    Travel Acceleration
  */
-#ifdef THINKERV2_Direct
+#ifdef OPTION_THINKERV2_DIRECT
   #define DEFAULT_ACCELERATION            700 // X, Y, Z and E acceleration for printing moves
   #define DEFAULT_RETRACT_ACCELERATION   1250 // E acceleration for retracts
   #define DEFAULT_TRAVEL_ACCELERATION     750 // X, Y, Z acceleration for travel (non printing) moves
@@ -1616,7 +1617,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define BLTOUCH
 #endif
 
@@ -2133,7 +2134,7 @@
  * RAMPS-based boards use SERVO3_PIN for the first runout sensor.
  * For other boards you may need to define FIL_RUNOUT_PIN, FIL_RUNOUT2_PIN, etc.
  */
-#ifdef THINKERV2_FL
+#ifdef OPTION_THINKERV2_FL
   #define FILAMENT_RUNOUT_SENSOR
 #endif
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)

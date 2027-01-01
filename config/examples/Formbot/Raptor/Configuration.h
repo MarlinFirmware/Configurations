@@ -73,33 +73,33 @@
  * These options assume configuration with OTP bits.
  * If a UART connection is used to configure the driver, please select that as well in Configuration_adv.h.
  */
-//#define X_2208
-//#define X_SPREADCYCLE
-//#define Y_2208
-//#define Y_SPREADCYCLE
-//#define E_2208
-//#define E_SPREADCYCLE
+//#define OPTION_X_2208 // Enable for a TMC2208 on X
+//#define OPTION_X_SPREADCYCLE // Enable if the X TMC2208 is set to SpreadCycle
+//#define OPTION_Y_2208 // Enable for a TMC2208 on Y
+//#define OPTION_Y_SPREADCYCLE // Enable if the Y TMC2208 is set to SpreadCycle
+//#define OPTION_E_2208 // Enable for a TMC2208 on E
+//#define OPTION_E_SPREADCYCLE // Enable if the E TMC2208 is set to SpreadCycle
 
 /**
  * Enable if you install a KEENOVO AC BED with Solid State Relay
  */
-//#define BED_AC
+//#define OPTION_BED_AC // Enable for a Keenovo AC bed with a solid state relay
 
 /**
  * Enable for all-metal hotend PID tuning
  */
-//#define HotendAllMetal
+//#define OPTION_HOTEND_ALL_METAL // Enable for the PID tuning of an all-metal hotend
 
 /**
  * Enable if you install a filament runout sensor from www.formbotusa.com
  */
-//#define RunoutSensor
+//#define OPTION_RUNOUT_SENSOR // Enable for a filament runout sensor from formbotusa.com
 
 /**
  * Enable if you wish to select Unified Bed Leveling.
  * Under CUSTOM COMMANDS, run Step 1 and 2 before setting Z Offset.
  */
-//#define UBL
+//#define OPTION_UBL // Enable for Unified Bed Leveling
 
 // ^^^^^^ CUSTOMIZE FOR YOUR MACHINE ^^^^^^
 
@@ -664,7 +664,7 @@
 #define TEMP_SENSOR_5 0
 #define TEMP_SENSOR_6 0
 #define TEMP_SENSOR_7 0
-#if ENABLED(BED_AC)
+#if ENABLED(OPTION_BED_AC)
   #define TEMP_SENSOR_BED 11
 #else
   #define TEMP_SENSOR_BED 1
@@ -758,7 +758,7 @@
 #define HEATER_3_MAXTEMP 275
 #define HEATER_4_MAXTEMP 275
 #define HEATER_5_MAXTEMP 275
-#if ENABLED(BED_AC)
+#if ENABLED(OPTION_BED_AC)
   #define BED_MAXTEMP    150
 #else
   #define BED_MAXTEMP    100
@@ -801,7 +801,7 @@
   //#define PID_PARAMS_PER_HOTEND // Use separate PID parameters for each extruder (useful for mismatched extruders)
                                   // Set/get with G-code: M301 E[extruder number, 0-2]
 
-  #if ENABLED(HotendAllMetal)
+  #if ENABLED(OPTION_HOTEND_ALL_METAL)
     #define HOTEND_Kp  21.90
     #define HOTEND_Ki   1.50
     #define HOTEND_Kd  79.88
@@ -1473,7 +1473,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(Y_2208)
+#if ENABLED(OPTION_Y_2208)
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 80, 80, 1600, 96 }
 #else
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 80, 160, 1600, 96 }
@@ -1502,8 +1502,8 @@
  * Override with M201
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(X_2208)
-  #if ENABLED(X_SPREADCYCLE)
+#if ENABLED(OPTION_X_2208)
+  #if ENABLED(OPTION_X_SPREADCYCLE)
     #define X_ACCEL 1750
   #else
     #define X_ACCEL 1000
@@ -1512,8 +1512,8 @@
     #define X_ACCEL 1500
 #endif
 
-#if ENABLED(Y_2208)
-  #if ENABLED(Y_SPREADCYCLE)
+#if ENABLED(OPTION_Y_2208)
+  #if ENABLED(OPTION_Y_SPREADCYCLE)
     #define Y_ACCEL 500
   #else
     #define Y_ACCEL 300
@@ -1567,12 +1567,12 @@
   #endif
 #endif
 
-#if ENABLED(X_SPREADCYCLE) || DISABLED(X_2208)
+#if ENABLED(OPTION_X_SPREADCYCLE) || DISABLED(OPTION_X_2208)
   #define DEFAULT_XJERK 20.0
 #else
   #define DEFAULT_XJERK 10.0
 #endif
-#if ENABLED(Y_SPREADCYCLE) || DISABLED(Y_2208)
+#if ENABLED(OPTION_Y_SPREADCYCLE) || DISABLED(OPTION_Y_2208)
   #define DEFAULT_YJERK 10.0
 #else
   #define DEFAULT_YJERK  5.0
@@ -2048,12 +2048,12 @@
 // @section stepper drivers
 
 // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
-#if ENABLED(X_2208)
+#if ENABLED(OPTION_X_2208)
   #define INVERT_X_DIR true
 #else
   #define INVERT_X_DIR false
 #endif
-#if ENABLED(Y_2208)
+#if ENABLED(OPTION_Y_2208)
   #define INVERT_Y_DIR true
 #else
   #define INVERT_Y_DIR false
@@ -2067,7 +2067,7 @@
 //#define INVERT_W_DIR false
 
 // For direct drive extruder v9 set to true, for geared extruder set to false.
-#if ENABLED(E_2208)
+#if ENABLED(OPTION_E_2208)
   #define INVERT_E0_DIR false
   #define INVERT_E1_DIR false
 #else
@@ -2214,7 +2214,7 @@
  * RAMPS-based boards use SERVO3_PIN for the first runout sensor.
  * For other boards you may need to define FIL_RUNOUT_PIN, FIL_RUNOUT2_PIN, etc.
  */
-#if ENABLED(RunoutSensor)
+#if ENABLED(OPTION_RUNOUT_SENSOR)
   #define FILAMENT_RUNOUT_SENSOR
 #endif
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)
@@ -2362,7 +2362,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(UBL)
+#if ENABLED(OPTION_UBL)
    #define AUTO_BED_LEVELING_UBL
 #else
    #define AUTO_BED_LEVELING_BILINEAR

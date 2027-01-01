@@ -23,11 +23,11 @@ Make sure you always test the endstops/limit switches after using this configura
 
 ## Available options
 
-By default the standard Marlin Touch UI will be used. Enable the `SAPPHIRE_PLUS_MKS_UI` option for the MKS UI.
+By default the standard Marlin Touch UI will be used. Enable the `OPTION_SAPPHIRE_PLUS_MKS_UI` option for the MKS UI.
 
-Enable the `USE_BLTOUCH` option for BLTouch support.
+Enable the `OPTION_USE_BLTOUCH` option for BLTouch support.
 
-Enable the `SAPPHIRE_PLUS_TMC_UART` option for TMC UART support for the X, Y and E steppers.
+Enable the `OPTION_SAPPHIRE_PLUS_TMC_UART` option for TMC UART support for the X, Y and E steppers.
 
 > [!NOTE]
 > You will need some hardware modification skills to modify the stepper sticks. A solder pad needs to be bridged to connect PDN to USART pin. Then a 1K resistor and wire is needed to connect the USART pin to the appropriate spare pin on MKS Robin Nano V1.2 board.

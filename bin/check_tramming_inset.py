@@ -40,8 +40,8 @@ FSLOP = 0.0001
 # Configs that select a model with a -D from Marlin's PlatformIO env.
 # The inset must suit every model, so each one is checked.
 VARIANTS = {
-  'Alfawise/U20': ['U20', 'U20_PLUS', 'U30', 'LK1', 'LK1_PLUS', 'LK2', 'LK4'],
-  'Alfawise/U20-bltouch': ['U20', 'U20_PLUS', 'U30', 'LK1', 'LK1_PLUS', 'LK2', 'LK4'],
+  'Alfawise/U20': ['OPTION_U20', 'OPTION_U20_PLUS', 'OPTION_U30', 'OPTION_LK1', 'OPTION_LK1_PLUS', 'OPTION_LK2', 'OPTION_LK4'],
+  'Alfawise/U20-bltouch': ['OPTION_U20', 'OPTION_U20_PLUS', 'OPTION_U30', 'OPTION_LK1', 'OPTION_LK1_PLUS', 'OPTION_LK2', 'OPTION_LK4'],
 }
 
 def variants_for(cfg):

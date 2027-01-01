@@ -24,7 +24,7 @@
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
 // @section custom
-//#define SV01_3DTOUCH // Enable for 3D Touch / BLTouch
+//#define OPTION_SV01_3DTOUCH // Enable for 3D Touch / BLTouch
 
 /**
  * Configuration.h
@@ -1599,7 +1599,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define BLTOUCH
 #endif
 
@@ -1894,7 +1894,7 @@
 //#define PROBE_OFFSET_ZMAX  20   // (mm)
 
 // Enable the M48 repeatability test to test probe accuracy
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define Z_MIN_PROBE_REPEATABILITY_TEST
 #endif
 
@@ -2263,7 +2263,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define AUTO_BED_LEVELING_BILINEAR
 #else
   #define MESH_BED_LEVELING
@@ -2509,7 +2509,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define Z_SAFE_HOMING
 #endif
 

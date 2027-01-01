@@ -23,8 +23,8 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define USE_BLTOUCH
-//#define ENDER5_USE_MICROSWISS
+//#define OPTION_USE_BLTOUCH // Enable for an installed BLTouch
+//#define OPTION_ENDER5_USE_MICROSWISS // Enable for a Micro Swiss direct drive extruder
 
 /**
  * Configuration.h
@@ -762,7 +762,7 @@
     #define DEFAULT_KP_LIST {  21.73,  21.73 }
     #define DEFAULT_KI_LIST {   1.54,   1.54 }
     #define DEFAULT_KD_LIST {  76.55,  76.55 }
-  #elif ENABLED(ENDER5_USE_MICROSWISS)
+  #elif ENABLED(OPTION_ENDER5_USE_MICROSWISS)
     #define DEFAULT_KP  46.45
     #define DEFAULT_KI   5.86
     #define DEFAULT_KD  91.97
@@ -1422,7 +1422,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(ENDER5_USE_MICROSWISS)
+#if ENABLED(OPTION_ENDER5_USE_MICROSWISS)
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 80, 80, 800, 137.6 }
 #else
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 80, 80, 800, 93 }
@@ -1608,7 +1608,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define BLTOUCH
 #endif
 
@@ -2270,7 +2270,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define AUTO_BED_LEVELING_BILINEAR
 #endif
 //#define AUTO_BED_LEVELING_UBL
@@ -2340,7 +2340,7 @@
   /**
    * Enable the G26 Mesh Validation Pattern tool.
    */
-  #if ENABLED(USE_BLTOUCH)
+  #if ENABLED(OPTION_USE_BLTOUCH)
     #define G26_MESH_VALIDATION
   #endif
   #if ENABLED(G26_MESH_VALIDATION)
@@ -2450,7 +2450,7 @@
  * Add a bed leveling sub-menu for ABL or MBL.
  * Include a guided procedure if manual probing is enabled.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define LCD_BED_LEVELING
 #endif
 
@@ -2519,7 +2519,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_SAFE_HOMING
 #endif
 

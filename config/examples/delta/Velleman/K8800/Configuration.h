@@ -28,10 +28,10 @@
  * See README.md for more details.
  */
 
-#define K8800_UBL
-//#define K8800_BILINEAR
-#if DISABLED(K8800_UBL, K8800_BILINEAR)
-  #error "Enable K8800_UBL or K8800_BILINEAR to enable bed leveling."
+#define OPTION_K8800_UBL // Unified Bed Leveling
+//#define OPTION_K8800_BILINEAR // Bilinear bed leveling
+#if DISABLED(OPTION_K8800_UBL, OPTION_K8800_BILINEAR)
+  #error "Enable OPTION_K8800_UBL or OPTION_K8800_BILINEAR to enable bed leveling."
 #endif
 
 /**
@@ -2293,9 +2293,9 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#if ENABLED(K8800_BILINEAR)
+#if ENABLED(OPTION_K8800_BILINEAR)
   #define AUTO_BED_LEVELING_BILINEAR
-#elif ENABLED(K8800_UBL)
+#elif ENABLED(OPTION_K8800_UBL)
   #define AUTO_BED_LEVELING_UBL
 #endif
 //#define MESH_BED_LEVELING

@@ -68,26 +68,34 @@
 // https://www.lesimprimantes3d.fr/forum/topic/18260-alfawise-u20x-u30-marlin-2x-firmware-alternatif/
 //
 // 1 - Select your Alfawise U30 or U20 or U20+ printer (NO MORE REQUIRED HERE)
-//     and the touchscreen version. Most recent in France are TS_V19 (blue pcb)
+//     and the touchscreen version. Most recent in France are OPTION_TS_V19 (blue pcb)
 //     The models are currently set in ini/stm32f1.ini & ini/stm32f1-maple.ini in the STM32F103VE_longer section.
 //     Please remove them if you want to set them directly in this configuration file.
-//     U20_PLUS was not tested, as we do not have a printer to test. Print bed PID settings MUST be tuned for it.
+//     OPTION_U20_PLUS was not tested, as we do not have a printer to test. Print bed PID settings MUST be tuned for it.
 
-// Valid submodels: U20, U20_PLUS, U30, LK1, LK1_PLUS, LK2, and LK4
+// Valid submodels: OPTION_U20, OPTION_U20_PLUS, OPTION_U30, OPTION_LK1, OPTION_LK1_PLUS, OPTION_LK2, and OPTION_LK4
 
-//#define U20
-//#define U20_PLUS
-//#define U30
-//#define LK1
-//#define LK1_PLUS
-//#define LK2
-//#define LK4
+//#define OPTION_U20 // Alfawise U20
+//#define OPTION_U20_PLUS // Alfawise U20+ (not tested)
+//#define OPTION_U30 // Alfawise U30
+//#define OPTION_LK1 // Longer3D LK1
+//#define OPTION_LK1_PLUS // Longer3D LK1+
+//#define OPTION_LK2 // Longer3D LK2
+//#define OPTION_LK4 // Longer3D LK4
 
-// Valid touchscreens: TS_V11, TS_V12, and TS_V19 (2019). Select none for user-calibration.
+// Valid touchscreens: OPTION_TS_V11, OPTION_TS_V12, and OPTION_TS_V19 (2019). Select none for user-calibration.
 
-//#define TS_V11
-//#define TS_V12
-//#define TS_V19
+//#define OPTION_TS_V11 // Touchscreen V1.1 (green PCB)
+//#define OPTION_TS_V12 // Touchscreen V1.2 (blue PCB)
+//#define OPTION_TS_V19 // Touchscreen 2019 (blue PCB)
+
+// With none selected above, use the model and touchscreen set by the PlatformIO environment (-DU20 -DTS_V12)
+#if defined(U20) && NONE(OPTION_U20, OPTION_U20_PLUS, OPTION_U30, OPTION_LK1, OPTION_LK1_PLUS, OPTION_LK2, OPTION_LK4)
+  #define OPTION_U20
+#endif
+#if defined(TS_V12) && NONE(OPTION_TS_V11, OPTION_TS_V12, OPTION_TS_V19)
+  #define OPTION_TS_V12
+#endif
 
 // 2 - Select the screen controller type. Most common is ILI9341 - First option. If your screen remains white,
 //     Try the alternate setting - this should enable ST7789V or ILI9328. For other LCDs... code is needed
@@ -185,22 +193,22 @@
 
 // Name displayed in the LCD "Ready" message and Info menu
 //#define CUSTOM_MACHINE_NAME "3D Printer"
-#if ENABLED(U20)
+#if ENABLED(OPTION_U20)
   #define CUSTOM_MACHINE_NAME "Alfawise U20"
-#elif ENABLED(U30)
+#elif ENABLED(OPTION_U30)
   #define CUSTOM_MACHINE_NAME "Alfawise U30"
-#elif ENABLED(U20_PLUS)
+#elif ENABLED(OPTION_U20_PLUS)
   #define CUSTOM_MACHINE_NAME "Alfawise U20+"
-#elif ENABLED(LK1)
+#elif ENABLED(OPTION_LK1)
   #define CUSTOM_MACHINE_NAME "Longer3D LK1"
-#elif ENABLED(LK1_PLUS)
+#elif ENABLED(OPTION_LK1_PLUS)
   #define CUSTOM_MACHINE_NAME "Longer3D LK1+"
-#elif ENABLED(LK2)
+#elif ENABLED(OPTION_LK2)
   #define CUSTOM_MACHINE_NAME "Longer3D LK2"
-#elif ENABLED(LK4)
+#elif ENABLED(OPTION_LK4)
   #define CUSTOM_MACHINE_NAME "Longer3D LK4"
 #else
-  #error "Please specify U20, U20_PLUS, U30, LK1, LK1_PLUS, LK2, or LK4."
+  #error "Please specify OPTION_U20, OPTION_U20_PLUS, OPTION_U30, OPTION_LK1, OPTION_LK1_PLUS, OPTION_LK2, or OPTION_LK4."
 #endif
 //#define CONFIGURABLE_MACHINE_NAME // Add G-code M550 to set/report the machine name
 
@@ -916,17 +924,17 @@
                               // Get the power from the temperature report ('M105' => B@:nnn) and try P*2-20 to P*2-10.
   //#define PID_BED_DEBUG     // Print Bed PID debug data to the serial port. Use 'M303 D' to enable/disable.
 
-  #if ANY(U30, LK2, LK4)
+  #if ANY(OPTION_U30, OPTION_LK2, OPTION_LK4)
     // From M303 command for Alfawise U30
     #define DEFAULT_BED_KP 338.46
     #define DEFAULT_BED_KI  63.96
     #define DEFAULT_BED_KD 447.78
-  #elif ANY(U20, LK1)
+  #elif ANY(OPTION_U20, OPTION_LK1)
     // From M303 command for Alfawise U20
     #define DEFAULT_BED_KP  841.68
     #define DEFAULT_BED_KI  152.12
     #define DEFAULT_BED_KD 1164.25
-  #elif ANY(U20_PLUS, LK1_PLUS)
+  #elif ANY(OPTION_U20_PLUS, OPTION_LK1_PLUS)
     // These PID settings MUST be updated
     #define DEFAULT_BED_KP  841.68
     #define DEFAULT_BED_KI  152.12
@@ -2095,15 +2103,15 @@
 
 // @section geometry
 
-#if ANY(U30, LK2, LK4)
+#if ANY(OPTION_U30, OPTION_LK2, OPTION_LK4)
   #define X_BED_SIZE    220
   #define Y_BED_SIZE    220
   #define Z_MAX_POS     250
-#elif ANY(U20, LK1)
+#elif ANY(OPTION_U20, OPTION_LK1)
   #define X_BED_SIZE    300
   #define Y_BED_SIZE    300
   #define Z_MAX_POS     400
-#elif ANY(U20_PLUS, LK1_PLUS)
+#elif ANY(OPTION_U20_PLUS, OPTION_LK1_PLUS)
   #define X_BED_SIZE    400
   #define Y_BED_SIZE    400
   #define Z_MAX_POS     500
@@ -3869,19 +3877,19 @@
 
   #define TOUCH_SCREEN_CALIBRATION
 
-  #if ENABLED(TS_V11)
+  #if ENABLED(OPTION_TS_V11)
     // Alfawise U20 ILI9341 2.8 TP Ver 1.1 / Green PCB on the back of touchscreen
     #define TOUCH_CALIBRATION_X  12000
     #define TOUCH_CALIBRATION_Y  9000
     #define TOUCH_OFFSET_X      -24
     #define TOUCH_OFFSET_Y      -17
-  #elif ENABLED(TS_V12)
+  #elif ENABLED(OPTION_TS_V12)
     // Alfawise U30 ILI9341 2.8 TP Ver 1.2 / Blue PCB on the back of touchscreen
     #define TOUCH_CALIBRATION_X  12000
     #define TOUCH_CALIBRATION_Y -9000
     #define TOUCH_OFFSET_X      -43
     #define TOUCH_OFFSET_Y       257
-  #elif ENABLED(TS_V19)
+  #elif ENABLED(OPTION_TS_V19)
     // Longer LK4/U30 2.8" Ver 2019 / Blue PCB, SID240x320-8PCB-D
     #define TOUCH_CALIBRATION_X -12000
     #define TOUCH_CALIBRATION_Y  9000

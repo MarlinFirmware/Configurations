@@ -1414,10 +1414,10 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define PULLEY_TEETH 16   // 16, 18 or 20
-#define SCREW_STEP    2   // (mm) Length of Z motor leadscrew step in mm (2 or 3)
-#define ESTEPS       16   // E-stepper micro-steps (16 or 32)
-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 1600.0 / PULLEY_TEETH, 1600.0 / PULLEY_TEETH, 3200.0 / SCREW_STEP, 6.25 * ESTEPS }
+#define OPTION_PULLEY_TEETH 16   // :[16, 18, 20] X and Y pulley teeth
+#define OPTION_SCREW_STEP    2   // :[2, 3] (mm) Length of Z motor leadscrew step
+#define OPTION_ESTEPS       16   // :[16, 32] E-stepper micro-steps
+#define DEFAULT_AXIS_STEPS_PER_UNIT   { 1600.0 / OPTION_PULLEY_TEETH, 1600.0 / OPTION_PULLEY_TEETH, 3200.0 / OPTION_SCREW_STEP, 6.25 * OPTION_ESTEPS }
 
 /**
  * Enable support for M92. Disable to save at least ~530 bytes of flash.

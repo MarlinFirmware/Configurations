@@ -968,7 +968,7 @@
 #ifdef Z2_DRIVER_TYPE
   //#define INVERT_Z2_VS_Z_DIR        // Z2 direction signal is the opposite of Z
 
-  #if DISABLED(USE_BLTOUCH)
+  #if DISABLED(OPTION_USE_BLTOUCH)
     //#define Z_MULTI_ENDSTOPS        // Other Z axes have their own endstops
   #endif
   #if ENABLED(Z_MULTI_ENDSTOPS)
@@ -1102,7 +1102,7 @@
  * Z Steppers Auto-Alignment
  * Add the G34 command to align multiple Z steppers using a bed probe.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define Z_STEPPER_AUTO_ALIGN
 #endif
 #if ENABLED(Z_STEPPER_AUTO_ALIGN)
@@ -1183,7 +1183,7 @@
  *
  * Add the G35 command to measure bed corners and help adjust screws. Requires a bed probe.
  */
-#if ENABLED(USE_BLTOUCH)
+#if ENABLED(OPTION_USE_BLTOUCH)
   #define ASSISTED_TRAMMING
 #endif
 #if ENABLED(ASSISTED_TRAMMING)
@@ -2015,7 +2015,7 @@
    *  - SDSORT_CACHE_NAMES will retain the sorted file listing in RAM. (Expensive!)
    *  - SDSORT_DYNAMIC_RAM only uses RAM when the SD menu is visible. (Use with caution!)
    */
-  #if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+  #if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
     #define SDCARD_SORT_ALPHA
   #endif
 
@@ -3189,7 +3189,7 @@
  *
  * Enable PARK_HEAD_ON_PAUSE to add the G-code M125 Pause and Park.
  */
-#if DISABLED(SAPPHIRE_PLUS_MKS_UI)
+#if DISABLED(OPTION_SAPPHIRE_PLUS_MKS_UI)
   #define ADVANCED_PAUSE_FEATURE
 #endif
 #if ENABLED(ADVANCED_PAUSE_FEATURE)

@@ -23,8 +23,8 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-// Overlord Pro needs larger PSU than stock PSU. Uncomment `#define OVERLORD_PRO_UPGRADED_PSU` to enable heated bed. See README.md for more details.
-//#define OVERLORD_PRO_UPGRADED_PSU
+// Overlord Pro needs larger PSU than stock PSU. Uncomment `#define OPTION_OVERLORD_PRO_UPGRADED_PSU` to enable heated bed. See README.md for more details.
+//#define OPTION_OVERLORD_PRO_UPGRADED_PSU // Enable the heated bed, with a larger PSU fitted
 
 /**
  * Configuration.h
@@ -624,7 +624,7 @@
 #define TEMP_SENSOR_5 0
 #define TEMP_SENSOR_6 0
 #define TEMP_SENSOR_7 0
-#ifdef OVERLORD_PRO_UPGRADED_PSU
+#ifdef OPTION_OVERLORD_PRO_UPGRADED_PSU
   #define TEMP_SENSOR_BED 1
 #else
   #define TEMP_SENSOR_BED 0
