@@ -1447,7 +1447,7 @@
   #define MAX_FEEDRATE_EDIT_VALUES    { 300, 300, 300, 50 } // ...or, set your own edit limits
 #endif
 
-//#define MAX_PRINT_FEEDRATE_MM_S  1000   // (mm/s) Speed limit for printing moves. Set with M203 P (0 = no limit).
+//#define MAX_PRINT_FEEDRATE_MM_S  250    // (mm/s) Speed limit for printing moves. Set with M203 P (0 = no limit).
 
 /**
  * Default Max Acceleration (speed change with time) (linear=mm/(s^2), rotational=°/(s^2))
