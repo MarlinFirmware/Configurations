@@ -4337,7 +4337,9 @@
   // Include capabilities in M115 output
   #define EXTENDED_CAPABILITIES_REPORT
   #if ENABLED(EXTENDED_CAPABILITIES_REPORT)
+    //#define MINIMAL_CAP_LINES // Don't mention disabled capabilities
     //#define M115_GEOMETRY_REPORT
+    //#define M115_TEMPERATURE_REPORT
   #endif
 #endif
 
