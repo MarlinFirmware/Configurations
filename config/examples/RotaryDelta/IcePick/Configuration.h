@@ -21,6 +21,8 @@
  */
 #pragma once
 
+#define CONFIG_EXAMPLES_DIR "RotaryDelta/IcePick"
+
 /**
  * Configuration.h
  *
@@ -61,7 +63,7 @@
 // @section info
 
 // Author info of this build printed to the host during boot and M115
-#define STRING_CONFIG_H_AUTHOR "(MarlinFirmware)" // Original author or contributor.
+#define STRING_CONFIG_H_AUTHOR "(TTN, IcePick Delta)" // Original author or contributor.
 //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
 
 // @section machine
@@ -96,7 +98,7 @@
  *
  * :[2400, 9600, 19200, 38400, 57600, 115200, 250000, 500000, 1000000]
  */
-#define BAUDRATE 250000
+#define BAUDRATE 115200
 
 //#define BAUD_RATE_GCODE     // Enable G-code M575 to set the baud rate
 
@@ -144,7 +146,7 @@
 //#define BLUETOOTH
 
 // Name displayed in the LCD "Ready" message and Info menu
-//#define CUSTOM_MACHINE_NAME "3D Printer"
+#define CUSTOM_MACHINE_NAME "IcePick Delta"
 //#define CONFIGURABLE_MACHINE_NAME // Add G-code M550 to set/report the machine name
 
 // Printer's unique ID, used by some programs to differentiate between machines.
@@ -703,7 +705,7 @@
 // Above this temperature the heater will be switched off.
 // This can protect components from overheating, but NOT from shorts and failures.
 // (Use MINTEMP for thermistor short/failure protection.)
-#define HEATER_0_MAXTEMP 275
+#define HEATER_0_MAXTEMP 245
 #define HEATER_1_MAXTEMP 275
 #define HEATER_2_MAXTEMP 275
 #define HEATER_3_MAXTEMP 275
@@ -740,7 +742,7 @@
 #define PIDTEMP           // See the PID Tuning Guide at https://reprap.org/wiki/PID_Tuning
 //#define MPCTEMP         // See https://marlinfw.org/docs/features/model_predictive_control.html
 
-#define PID_MAX  255      // Limit hotend current while PID is active (see PID_FUNCTIONAL_RANGE below); 255=full current
+#define PID_MAX 170       // Limit hotend current while PID is active (see PID_FUNCTIONAL_RANGE below); 255=full current
 #define PID_K1     0.95   // Smoothing factor within any PID loop
 
 #if ENABLED(PIDTEMP)
@@ -757,12 +759,12 @@
     #define DEFAULT_KI_LIST {   1.08,   1.08 }
     #define DEFAULT_KD_LIST { 114.00, 114.00 }
   #else
-    #define DEFAULT_KP  22.20
-    #define DEFAULT_KI   1.08
-    #define DEFAULT_KD 114.00
+    #define DEFAULT_KP  12.47
+    #define DEFAULT_KI   1.44
+    #define DEFAULT_KD  27.08
   #endif
 #else
-  #define BANG_MAX 255    // Limit hotend current while in bang-bang mode; 255=full current
+  #define BANG_MAX 170    // Limit hotend current while in bang-bang mode; 255=full current
 #endif
 
 /**
@@ -970,7 +972,7 @@
  * *** IT IS HIGHLY RECOMMENDED TO LEAVE THIS OPTION ENABLED! ***
  */
 #define PREVENT_COLD_EXTRUSION
-#define EXTRUDE_MINTEMP 170
+#define EXTRUDE_MINTEMP 150
 
 /**
  * Prevent a single extrusion longer than EXTRUDE_MAXLENGTH.
@@ -1174,41 +1176,41 @@
  *
  * G28 homes all three arms at the Z homing feedrate.
  */
-//#define ROTARY_DELTA
+#define ROTARY_DELTA
 #if ENABLED(ROTARY_DELTA)
 
   // Make straight lines from many short moves (linear interpolation).
   // This is a trade-off between visible corners (not enough segments)
   // and processor overload (too many expensive trigonometry calls).
-  #define DEFAULT_SEGMENTS_PER_SECOND 200
+  #define DEFAULT_SEGMENTS_PER_SECOND 100
 
   // Radius of the area the nozzle may move in
-  #define PRINTABLE_RADIUS       90.0     // (mm)
+  #define PRINTABLE_RADIUS      100.0     // (mm)
 
   // Distance from the bed center axis to the arm pivots. Set with M665 R.
-  #define ROTARY_DELTA_BASE_RADIUS 100.0  // (mm)
+  #define ROTARY_DELTA_BASE_RADIUS 135.0  // (mm)
 
   // Distance from the effector center to its rod joints. Set with M665 E.
-  #define ROTARY_DELTA_EFFECTOR_RADIUS 40.0 // (mm)
+  #define ROTARY_DELTA_EFFECTOR_RADIUS 20.0 // (mm)
 
   // Length of the upper arms, from the pivot to the rod joints. Set with M665 U.
-  #define ROTARY_DELTA_UPPER_ARM 120.0    // (mm)
+  #define ROTARY_DELTA_UPPER_ARM 160.0    // (mm)
 
   // Length of the rods, between joint centers. Set with M665 L.
-  #define ROTARY_DELTA_LOWER_ARM 300.0    // (mm)
+  #define ROTARY_DELTA_LOWER_ARM 302.0    // (mm)
 
   // Height of the arm pivots above the bed, less the distance
   // from the effector's rod joints down to the nozzle. Set with M665 H.
-  #define ROTARY_DELTA_HEIGHT 350.0       // (mm)
+  #define ROTARY_DELTA_HEIGHT 371.5       // (mm)
 
   // Arm angle at the endstops. Set with M665 T.
-  #define ROTARY_DELTA_HOME_ANGLE 40.0    // (°)
+  #define ROTARY_DELTA_HOME_ANGLE -0.6    // (°)
 
   // Added to the home angle of each arm. Set with M665 A B C.
   #define ROTARY_DELTA_ANGLE_TRIM { 0.0, 0.0, 0.0 } // (°)
 
   // The lowest angle the arms may turn to
-  #define ROTARY_DELTA_MIN_ANGLE -75.0    // (°)
+  #define ROTARY_DELTA_MIN_ANGLE -90.0    // (°)
 
 #endif // ROTARY_DELTA
 
@@ -1247,7 +1249,6 @@
   #define MIDDLE_DEAD_ZONE_R   0    // (mm)
 
   // Direction of elbow bend. 1 = right-handed (counterclockwise), -1 = left-handed (clockwise)
-  // This is the starting side. Homing sets it from the side of SCARA_HOME_PSI, and M665 D changes it.
   #define SCARA_ELBOW_DIR 1
 
   // This defines how shoulder movement affects the distal arm angle. Common values:
@@ -1261,19 +1262,6 @@
   // angles are calculated by inverse kinematics (note: M665 home offsets are still angles)
   #define SCARA_HOME_THETA   -40
   #define SCARA_HOME_PSI     160
-
-  // Range of each joint angle (degrees). Both ends of a range must be given. The arms are kept inside it, so it
-  // keeps them off the far side of their endstops and out of the base, the hub and their cables. The shoulder is
-  // measured counterclockwise from +X, in any window up to 360 degrees wide (it may go below -180 or above 180).
-  // The elbow is measured from the upper arm, so 0 is a straight arm, positive bends counterclockwise (and 180 is
-  // folded back); a range with both signs lets the elbow change sides (M665 D).
-  // The shoulder homes at one end of its range, so that end is SCARA_HOME_THETA: the minimum when X_HOME_DIR is
-  // negative, otherwise the maximum. The elbow's endstop is on its motor, which SCARA_CROSSTALK_FACTOR ties to the
-  // shoulder, so its range just has to hold SCARA_HOME_PSI.
-  //#define SCARA_THETA_MIN   -40
-  //#define SCARA_THETA_MAX   220
-  //#define SCARA_PSI_MIN     -20
-  //#define SCARA_PSI_MAX     160
 
   // Enable M360-M364 to calibrate SCARA angles
   //#define SCARA_CALIBRATION
@@ -1313,6 +1301,8 @@
   #define TPARA_TCP_OFFSET_X    27.0     // (mm) Tool flange: 27 (distance from pivot to bolt holes), extruder tool: 50.0,
   #define TPARA_TCP_OFFSET_Y     0.0     // (mm)
   #define TPARA_TCP_OFFSET_Z   -65.0     // (mm) Tool flange (bottom): -6 (caution as Z 0 posiion will crash second linkage to the floor, -35 is safe for testing with no tool), extruder tool (depends on extruder): -65.0
+
+  #define FEEDRATE_SCALING        // Convert XY feedrate from mm/s to degrees/s on the fly
 
   // Radius around the center where the arm cannot reach
   // For now use a hardcoded uniform limit, although it should be calculated, or fix a limit for each axis angle
@@ -1372,8 +1362,7 @@
   // Needed if the tool is not perfectly aligned to the center of the polar axis.
   #define POLAR_CENTER_OFFSET 0.0f          // (mm)
 
-  // Speed up moves that turn the table near its center, where it has to turn far for a short distance
-  #define POLAR_FEEDRATE_SCALING
+  #define FEEDRATE_SCALING                  // Convert XY feedrate from mm/s to degrees/s on the fly
 #endif
 
 //===========================================================================
@@ -1502,7 +1491,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 500 }
+#define DEFAULT_AXIS_STEPS_PER_UNIT   { 126.87, 126.59, 130.75, 610.2 }
 
 /**
  * Enable support for M92. Disable to save at least ~530 bytes of flash.
@@ -1514,7 +1503,7 @@
  * Override with M203
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_MAX_FEEDRATE          { 300, 300, 5, 25 }
+#define DEFAULT_MAX_FEEDRATE          { 50, 50, 50, 40 }
 
 //#define LIMITED_MAX_FR_EDITING        // Limit edit via M203 or LCD to DEFAULT_MAX_FEEDRATE * 2
 #if ENABLED(LIMITED_MAX_FR_EDITING)
@@ -1527,7 +1516,7 @@
  * Override with M201
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_MAX_ACCELERATION      { 3000, 3000, 100, 10000 }
+#define DEFAULT_MAX_ACCELERATION      { 400, 400, 400, 3000 }
 
 //#define LIMITED_MAX_ACCEL_EDITING     // Limit edit via M201 or LCD to DEFAULT_MAX_ACCELERATION * 2
 #if ENABLED(LIMITED_MAX_ACCEL_EDITING)
@@ -1542,9 +1531,9 @@
  *   M204 R    Retract Acceleration
  *   M204 T    Travel Acceleration
  */
-#define DEFAULT_ACCELERATION          3000    // X, Y, Z and E acceleration for printing moves
+#define DEFAULT_ACCELERATION           400    // X, Y, Z and E acceleration for printing moves
 #define DEFAULT_RETRACT_ACCELERATION  3000    // E acceleration for retracts
-#define DEFAULT_TRAVEL_ACCELERATION   3000    // X, Y, Z acceleration for travel (non printing) moves
+#define DEFAULT_TRAVEL_ACCELERATION    400    // X, Y, Z acceleration for travel (non printing) moves
 
 /**
  * Default Jerk limits (mm/s)
@@ -1554,11 +1543,11 @@
  * When changing speed and direction, if the difference is less than the
  * value set here, it may happen instantaneously.
  */
-//#define CLASSIC_JERK
+#define CLASSIC_JERK
 #if ENABLED(CLASSIC_JERK)
-  #define DEFAULT_XJERK 10.0
-  #define DEFAULT_YJERK 10.0
-  #define DEFAULT_ZJERK  0.3
+  #define DEFAULT_XJERK 20.0
+  #define DEFAULT_YJERK 20.0
+  #define DEFAULT_ZJERK 20.0
   #define DEFAULT_EJERK  5.0
   //#define DEFAULT_IJERK  0.3
   //#define DEFAULT_JJERK  0.3
@@ -2025,8 +2014,8 @@
 //#define W_ENABLE_ON LOW
 
 // Disable axis steppers immediately when they're not being stepped.
-// WARNING: When motors turn off there is a chance of losing position accuracy!
 // The axis must hold its position mechanically while unpowered. The position remains trusted.
+// WARNING: When motors turn off there is a chance of losing position accuracy!
 //#define DISABLE_X
 //#define DISABLE_Y
 //#define DISABLE_Z
@@ -2046,7 +2035,7 @@
 
 // Invert the stepper direction. Change (or reverse the motor connector) if an axis goes the wrong way.
 #define INVERT_X_DIR false
-#define INVERT_Y_DIR true
+#define INVERT_Y_DIR false
 #define INVERT_Z_DIR false
 //#define INVERT_I_DIR false
 //#define INVERT_J_DIR false
@@ -2056,7 +2045,7 @@
 //#define INVERT_W_DIR false
 
 // For direct drive extruder v9 set to true, for geared extruder set to false.
-#define INVERT_E0_DIR false
+#define INVERT_E0_DIR true
 #define INVERT_E1_DIR false
 #define INVERT_E2_DIR false
 #define INVERT_E3_DIR false
@@ -2081,15 +2070,16 @@
                                       // You'll need this much clearance above Z_MAX_POS to avoid grinding.
 
 //#define Z_AFTER_HOMING         10   // (mm) Height to move to after homing (if Z was homed)
+                                      // If not set, Z only rises (if needed) to Z_CLEARANCE_FOR_HOMING.
 //#define XY_AFTER_HOMING { 10, 10 }  // (mm) Move to an XY position after homing (and raising Z)
 
 //#define EVENT_GCODE_AFTER_HOMING "M300 P440 S200"  // Commands to run after G28 (and move to XY_AFTER_HOMING)
 
 // Direction of endstops when homing; 1=MAX, -1=MIN
 // :[-1,1]
-#define X_HOME_DIR -1
-#define Y_HOME_DIR -1
-#define Z_HOME_DIR -1
+#define X_HOME_DIR 1
+#define Y_HOME_DIR 1
+#define Z_HOME_DIR 1
 //#define I_HOME_DIR -1
 //#define J_HOME_DIR -1
 //#define K_HOME_DIR -1
@@ -2115,16 +2105,16 @@
 // @section geometry
 
 // The size of the printable area
-#define X_BED_SIZE 200
-#define Y_BED_SIZE 200
+#define X_BED_SIZE ((PRINTABLE_RADIUS) * 2)
+#define Y_BED_SIZE ((PRINTABLE_RADIUS) * 2)
 
 // Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
-#define X_MIN_POS 0
-#define Y_MIN_POS 0
+#define X_MIN_POS -(PRINTABLE_RADIUS)
+#define Y_MIN_POS -(PRINTABLE_RADIUS)
 #define Z_MIN_POS 0
-#define X_MAX_POS X_BED_SIZE
-#define Y_MAX_POS Y_BED_SIZE
-#define Z_MAX_POS 200
+#define X_MAX_POS PRINTABLE_RADIUS
+#define Y_MAX_POS PRINTABLE_RADIUS
+#define Z_MAX_POS 245
 //#define I_MIN_POS 0
 //#define I_MAX_POS 50
 //#define J_MIN_POS 0
@@ -2608,7 +2598,7 @@
 //#define PRECISE_Z_HOMING
 
 // Homing speeds (linear=mm/min, rotational=°/min)
-#define HOMING_FEEDRATE_MM_M { (50*60), (50*60), (4*60) }
+#define HOMING_FEEDRATE_MM_M { (50*60), (50*60), (50*60) }
 
 // Edit homing feedrates with M210 and MarlinUI menu items
 //#define EDITABLE_HOMING_FEEDRATE
@@ -2689,7 +2679,7 @@
  *   M501 - Read settings from EEPROM. (i.e., Throw away unsaved changes)
  *   M502 - Revert settings to "factory" defaults. (Follow with M500 to init the EEPROM.)
  */
-//#define EEPROM_SETTINGS     // Persistent storage with M500 and M501
+#define EEPROM_SETTINGS       // Persistent storage with M500 and M501
 //#define DISABLE_M503        // Saves ~2700 bytes of flash. Disable for release!
 #define EEPROM_CHITCHAT       // Give feedback on EEPROM commands. Disable to save flash.
 #define EEPROM_BOOT_SILENT    // Keep M503 quiet and only give errors during first load
@@ -2736,7 +2726,7 @@
 
 #define PREHEAT_2_LABEL       "ABS"
 #define PREHEAT_2_TEMP_HOTEND 240
-#define PREHEAT_2_TEMP_BED    110
+#define PREHEAT_2_TEMP_BED    100
 #define PREHEAT_2_TEMP_CHAMBER 35
 #define PREHEAT_2_FAN_SPEED     0 // Value from 0 to 255
 
@@ -3046,21 +3036,6 @@
 //  If CLOCKWISE normally moves RIGHT this makes it go LEFT.
 //
 //#define REVERSE_SELECT_DIRECTION
-
-/**
- * Encoder Debounce
- *
- * How to filter the bouncing contacts of the encoder.
- *
- *   SIMPLE            : Ignore changes shorter than 2 ms. (Default)
- *   ADAPTIVE          : Follow the speed of the knob, and ignore contacts that drop out while it turns.
- *   ADAPTIVE_INVERTED : The same, for encoders with inverted signals.
- *
- * If the encoder skips steps or jumps back, try both ADAPTIVE modes and keep the one that works best.
- *
- * :['SIMPLE', 'ADAPTIVE', 'ADAPTIVE_INVERTED']
- */
-#define ENCODER_DEBOUNCE SIMPLE
 
 //
 // Encoder EMI Noise Filter
