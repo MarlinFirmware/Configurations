@@ -2,6 +2,8 @@
 
 Configuration for the [IcePick Delta](https://github.com/TTN-/IcePick-Delta), a rotary delta printer by TTN on a RAMPS 1.4, using Marlin's `ROTARY_DELTA` kinematics. The values come from the Marlin 1 configuration in that repository (`Firmware/Marlin/Configuration.h`).
 
+> **Beta:** `ROTARY_DELTA` has only been tested in the simulator, and this configuration has not been run on an IcePick Delta. Check homing and the arm directions with a hand on the power switch, then please report your results.
+
 ## Geometry
 
 | Old setting | Value | Setting here |
