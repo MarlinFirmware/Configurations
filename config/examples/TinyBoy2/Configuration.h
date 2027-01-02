@@ -51,9 +51,9 @@
  * Please choose your hardware options for the TinyBoy2:
  */
 
-#define TB2_L10
-//#define TB2_L16
-#define TB2_HEATBED_MOD
+#define OPTION_TB2_L10 // TinyBoy2 L10
+//#define OPTION_TB2_L16 // TinyBoy2 L16
+#define OPTION_TB2_HEATBED_MOD // Enable for the heated bed mod
 
 //===========================================================================
 //============================= Getting Started =============================
@@ -162,12 +162,12 @@
 //#define BLUETOOTH
 
 // Name displayed in the LCD "Ready" message and Info menu
-#if ENABLED(TB2_L10)
+#if ENABLED(OPTION_TB2_L10)
   #define CUSTOM_MACHINE_NAME "TinyBoy2 L10"
-#elif ENABLED(TB2_L16)
+#elif ENABLED(OPTION_TB2_L16)
   #define CUSTOM_MACHINE_NAME "TinyBoy2 L16"
 #else
-  #error "Please select TB2_L10 or TB2_L16"
+  #error "Please select OPTION_TB2_L10 or OPTION_TB2_L16"
 #endif
 //#define CONFIGURABLE_MACHINE_NAME // Add G-code M550 to set/report the machine name
 
@@ -643,7 +643,7 @@
 #define TEMP_SENSOR_5 0
 #define TEMP_SENSOR_6 0
 #define TEMP_SENSOR_7 0
-#if ENABLED(TB2_HEATBED_MOD)
+#if ENABLED(OPTION_TB2_HEATBED_MOD)
   // K8200 Heatbed 1206/100k/3950K spare part
   #define TEMP_SENSOR_BED 7
 #else
@@ -2110,7 +2110,7 @@
 #define Z_MIN_POS 0
 #define X_MAX_POS X_BED_SIZE
 #define Y_MAX_POS Y_BED_SIZE
-#if ENABLED(TB2_L10)
+#if ENABLED(OPTION_TB2_L10)
   #define Z_MAX_POS 98
 #else
   #define Z_MAX_POS 158

@@ -44,10 +44,10 @@
  * Custom switches (to avoid multiplying configurations).
  * See README.md for details.
  */
-//#define IS_BOARD_1_3            // Enable for board v1.3
-//#define IS_2D                   // Enable for the Neptune 2d (Dual extruder)
-//#define IS_BMG                  // Enable for installed BMG-like extruder
-//#define USB_MOD                 // Enable if you've applied the Native USB mods (see README.md)
+//#define OPTION_IS_BOARD_1_3            // Enable for board v1.3
+//#define OPTION_IS_2D                   // Enable for the Neptune 2d (Dual extruder)
+//#define OPTION_IS_BMG                  // Enable for installed BMG-like extruder
+//#define OPTION_USB_MOD                 // Enable for the Native USB mods (see README.md). Needs a "..._usbmod" build environment.
 #define FIRMWARE_BIN elegoo.bin   // Override the firmware binary output filename
 
 //===========================================================================
@@ -85,7 +85,7 @@
 // For ZNP Robin Nano 1.3 - set `default_envs = mks_robin_nano_v1_3_f4`
 
 #ifndef MOTHERBOARD
-  #ifdef IS_BOARD_1_3
+  #ifdef OPTION_IS_BOARD_1_3
     #define MOTHERBOARD BOARD_MKS_ROBIN_NANO_V1_3_F4
   #else
     #define MOTHERBOARD BOARD_MKS_ROBIN_NANO
@@ -104,7 +104,8 @@
  *
  * :[-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
  */
-#ifdef USB_MOD
+#ifdef OPTION_USB_MOD
+  #define USB_MOD                 // Used by the board pins
   #define SERIAL_PORT -1
 #else
   #define SERIAL_PORT 3
@@ -169,7 +170,7 @@
 //#define BLUETOOTH
 
 // Name displayed in the LCD "Ready" message and Info menu
-#if IS_2D
+#if ENABLED(OPTION_IS_2D)
   #define CUSTOM_MACHINE_NAME "Elegoo Neptune 2D"
 #else
   #define CUSTOM_MACHINE_NAME "Elegoo Neptune 2"
@@ -266,7 +267,7 @@
 
 // This defines the number of extruders
 // :[0, 1, 2, 3, 4, 5, 6, 7, 8]
-#ifdef IS_2D
+#ifdef OPTION_IS_2D
   #define EXTRUDERS 2
 #else
   #define EXTRUDERS 1
@@ -282,7 +283,7 @@
 #define DEFAULT_NOMINAL_FILAMENT_DIA 1.75
 
 // For Cyclops or any "multi-extruder" that shares a single nozzle.
-#ifdef IS_2D
+#ifdef OPTION_IS_2D
   #define SINGLENOZZLE
 #endif
 
@@ -1476,7 +1477,7 @@
  * following movement settings. If fewer factors are given than the
  * total number of extruders, the last value applies to the rest.
  */
-#ifdef IS_2D
+#ifdef OPTION_IS_2D
   #define DISTINCT_E_FACTORS
 #endif
 
@@ -1486,14 +1487,14 @@
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
 
-#ifdef IS_BMG
-  #ifdef IS_2D
+#ifdef OPTION_IS_BMG
+  #ifdef OPTION_IS_2D
     #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 415, 415 }
   #else
     #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 415 }
   #endif
 #else
-  #ifdef IS_2D
+  #ifdef OPTION_IS_2D
     #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 95, 95 }
   #else
     #define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 95 }
@@ -1511,7 +1512,7 @@
  * Override with M203
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#ifdef IS_2D
+#ifdef OPTION_IS_2D
   #define DEFAULT_MAX_FEEDRATE          { 150, 150, 40, 70, 70 }
 #else
   #define DEFAULT_MAX_FEEDRATE          { 150, 150, 40, 70 }
@@ -2201,12 +2202,12 @@
  */
 #define FILAMENT_RUNOUT_SENSOR
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)
-  #ifdef IS_BMG
+  #ifdef OPTION_IS_BMG
     #define FIL_RUNOUT_ENABLED_DEFAULT false // Enable the sensor on startup. Override with M412 followed by M500.
   #else
     #define FIL_RUNOUT_ENABLED_DEFAULT true
   #endif
-  #ifdef IS_2D
+  #ifdef OPTION_IS_2D
     #define NUM_RUNOUT_SENSORS   2        // Number of sensors, up to one per extruder. Define a FIL_RUNOUT#_PIN for each.
   #else
     #define NUM_RUNOUT_SENSORS   1          // Number of sensors, up to one per extruder. Define a FIL_RUNOUT#_PIN for each.
@@ -2254,7 +2255,7 @@
   // Commands to execute on filament runout.
   // With multiple runout sensors use the %c placeholder for the current tool in commands (e.g., "M600 T%c")
   // NOTE: After 'M412 H1' the host handles filament runout and this script does not apply.
-  #ifdef IS_2D
+  #ifdef OPTION_IS_2D
     #define FILAMENT_RUNOUT_SCRIPT "M600 T%c"
   #else
     #define FILAMENT_RUNOUT_SCRIPT "M600"

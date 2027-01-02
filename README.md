@@ -36,6 +36,24 @@ Version|Link|Download|Notes
 bugfix-2.1.x|([Browse](//github.com/MarlinFirmware/Configurations/tree/bugfix-2.1.x))|([Download ZIP](//github.com/MarlinFirmware/Configurations/archive/bugfix-2.1.x.zip))|Latest merged development
 import-2.1.x|([Browse](//github.com/MarlinFirmware/Configurations/tree/import-2.1.x))|([Download ZIP](//github.com/MarlinFirmware/Configurations/archive/import-2.1.x.zip))|Latest unmerged submissions
 
+## Example Options
+Some examples cover several versions of a machine, or common upgrades such as a BLTouch. Each of these choices is an option with a name that starts with `OPTION_`, in the example's `Configuration.h`:
+
+```cpp
+//#define OPTION_USE_BLTOUCH      // Enable for an installed BLTouch
+#define OPTION_PULLEY_TEETH 16    // :[16, 18, 20] X and Y pulley teeth
+#define OPTION_PROBE_VERSION 0    // :{0:'No probe', 1:'Probe V1', 2:'Probe V2'} Probe
+```
+
+- Remove the `//` to enable an option, or change its value. The rest of the example follows it.
+- [MarlinWebBuild](//github.com/MarlinFirmware/MarlinWebBuild) reads these lines to offer the options of an example.
+
+To add an option to an example:
+
+- Give it a name with the `OPTION_` prefix and put its `#define` at the start of a line. Use the prefix only for options that belong to the example, not for Marlin's own.
+- Describe it in a comment on the same line. An option with a value lists the values it can have first, as `:[...]` or `:{...}`.
+- For options that exclude each other, test them in one `#if ENABLED(OPTION_A)` / `#elif ENABLED(OPTION_B)` block.
+
 ## Older Releases - LTS
 *For patching older Marlin.* Periodic patches are provided for older machines that are not yet formally supported in upstream Marlin.
 

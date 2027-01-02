@@ -70,13 +70,13 @@
 #define MK3_FAN_PINS
 
 // Is printer equipped with a 3.5:1 gearbox on the extruder?
-//#define GEARBOX_BEAR
+//#define OPTION_GEARBOX_BEAR // Enable for a 3.5:1 gearbox on the extruder
 
 // Tall Bear (320mm)?
-//#define TALLBEAR
+//#define OPTION_TALLBEAR // Enable for a Tall Bear (320mm)
 
 // SuperPINDA present?
-//#define SUPERPINDA
+//#define OPTION_SUPERPINDA // Enable for a SuperPINDA probe
 
 // @section machine
 
@@ -634,7 +634,7 @@
 #define TEMP_SENSOR_6 0
 #define TEMP_SENSOR_7 0
 #define TEMP_SENSOR_BED 1
-#if ENABLED(SUPERPINDA)
+#if ENABLED(OPTION_SUPERPINDA)
  #define TEMP_SENSOR_PROBE 0
 #else
  #define TEMP_SENSOR_PROBE 1
@@ -1463,7 +1463,7 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#if ENABLED(GEARBOX_BEAR)
+#if ENABLED(OPTION_GEARBOX_BEAR)
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 100, 100, 3200/8, 490 }
 #else
   #define DEFAULT_AXIS_STEPS_PER_UNIT { 100, 100, 3200/8, 280 }
@@ -2089,7 +2089,7 @@
 #define Z_MIN_POS 0
 #define X_MAX_POS X_BED_SIZE
 #define Y_MAX_POS Y_BED_SIZE
-#if ENABLED(TALLBEAR)
+#if ENABLED(OPTION_TALLBEAR)
  #define Z_MAX_POS 320
 #else
  #define Z_MAX_POS 210

@@ -9,15 +9,15 @@ The provided configuration includes custom switches at the top of `Configuration
 > The original Neptune 2 and 2S use the same configurations, but the 2S always uses the 1.3 version of the board.
 
 ### ZNP Robin Nano 1.2 boards:
-- `Configuration.h`: Disable `IS_BOARD_1_3`.
+- `Configuration.h`: Disable `OPTION_IS_BOARD_1_3`.
 - `platformio.ini`: Set `default_envs` to `mks_robin_nano_v1_2`.
 
 ### ZNP Robin Nano 1.3 boards:
-- `Configuration.h`: Enable `IS_BOARD_1_3`.
+- `Configuration.h`: Enable `OPTION_IS_BOARD_1_3`.
 - `platformio.ini`: Set `default_envs` to `mks_robin_nano_v1_3_f4`.
 
 ### BLTouch (all boards):
 - `Configuration.h`: Enable `HAS_BLTOUCH`.
 
 ### Neptune 2D (All boards):
-- `Configuration.h`: Enable `IS_2D`.
+- `Configuration.h`: Enable `OPTION_IS_2D`.

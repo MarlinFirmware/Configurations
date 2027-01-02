@@ -34,8 +34,11 @@
  */
 
 //#define MOTHERBOARD BOARD_BTT_SKR_SE_BX_V3 // Uncomment for the V3.0 board, otherwise V2.0 is assumed
-#define BX_ALL_METAL_HOTEND                  // Uncomment for newer H2 extruder with all metal heatbreak
-//#define BX_SWAP_ZM_E1M                     // Uncomment to swap Z and E1 motors
+#define OPTION_BX_ALL_METAL_HOTEND                  // Uncomment for newer H2 extruder with all metal heatbreak
+//#define OPTION_BX_SWAP_ZM_E1M                     // Uncomment to swap Z and E1 motors
+#if ENABLED(OPTION_BX_SWAP_ZM_E1M)
+  #define BX_SWAP_ZM_E1M // Used by the board pins
+#endif
 
 /**
  * Configuration.h
@@ -721,7 +724,7 @@
 // Above this temperature the heater will be switched off.
 // This can protect components from overheating, but NOT from shorts and failures.
 // (Use MINTEMP for thermistor short/failure protection.)
-#if ENABLED(BX_ALL_METAL_HOTEND)
+#if ENABLED(OPTION_BX_ALL_METAL_HOTEND)
   #define HEATER_0_MAXTEMP 285 // 270 + 15
 #else
   #define HEATER_0_MAXTEMP 265 // 250 + 15

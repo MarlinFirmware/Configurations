@@ -2637,7 +2637,7 @@
  *
  * See https://marlinfw.org/docs/features/lin_advance.html for full instructions.
  */
-#if DISABLED(E_2208) || ENABLED(E_SpreadCycle)
+#if DISABLED(OPTION_E_2208) || ENABLED(OPTION_E_SPREADCYCLE)
   #define LIN_ADVANCE
 #endif
 
@@ -4508,7 +4508,7 @@
 
 // @section custom main menu
 
-#if ENABLED(UBL)
+#if ENABLED(OPTION_UBL)
   #define CUSTOM_MENU_MAIN
 #endif
 

@@ -28,16 +28,16 @@
  */
 
 // Normal or Plus size?
-//#define ANYCUBIC_KOSSEL_PLUS
+//#define OPTION_ANYCUBIC_KOSSEL_PLUS // Enable for the Plus size
 
 // Anycubic Probe version 1 or 2 see README.md; 0 for no probe
-#define ANYCUBIC_PROBE_VERSION 0
+#define OPTION_ANYCUBIC_PROBE_VERSION 0 // :{0:'No probe', 1:'Probe V1', 2:'Probe V2'} Anycubic probe (see README.md)
 
 // Heated Bed:
 // 0 ... No heated bed
 // 1 ... Aluminium heated bed with "BuildTak-like" sticker
 // 2 ... Ultrabase heated bed
-#define ANYCUBIC_KOSSEL_ENABLE_BED 0
+#define OPTION_ANYCUBIC_KOSSEL_ENABLE_BED 0 // :{0:'No heated bed', 1:'Aluminium bed', 2:'Ultrabase bed'} Heated bed
 
 /**
  * Configuration.h
@@ -637,7 +637,7 @@
 #define TEMP_SENSOR_5 0
 #define TEMP_SENSOR_6 0
 #define TEMP_SENSOR_7 0
-#if ANYCUBIC_KOSSEL_ENABLE_BED
+#if OPTION_ANYCUBIC_KOSSEL_ENABLE_BED
   #define TEMP_SENSOR_BED 5
 #else
   #define TEMP_SENSOR_BED 0
@@ -871,7 +871,7 @@
  *
  * With this option disabled, bang-bang will be used. BED_LIMIT_SWITCHING enables hysteresis.
  */
-#if ANYCUBIC_KOSSEL_ENABLE_BED > 0
+#if OPTION_ANYCUBIC_KOSSEL_ENABLE_BED > 0
   #define PIDTEMPBED
 #endif
 #if ENABLED(PIDTEMPBED)
@@ -879,11 +879,11 @@
   // Anycubic Kossel
   // this is for the aluminium bed with a BuildTak-like sticker on it
   // from pid autotune. "M303 E-1 C8 S60" to run autotune on the bed at 60 degreesC for 8 cycles
-  #if ANYCUBIC_KOSSEL_ENABLE_BED == 1
+  #if OPTION_ANYCUBIC_KOSSEL_ENABLE_BED == 1
     #define DEFAULT_BED_KP 374.03
     #define DEFAULT_BED_KI  72.47
     #define DEFAULT_BED_KD 482.59
-  #elif ANYCUBIC_KOSSEL_ENABLE_BED == 2
+  #elif OPTION_ANYCUBIC_KOSSEL_ENABLE_BED == 2
     // TODO get real PID values for Ultrabase Bed
     #define DEFAULT_BED_KP 374.03
     #define DEFAULT_BED_KI  72.47
@@ -1145,7 +1145,7 @@
   #define DELTA_CALIBRATION_MENU
 
   // G33 Delta Auto-Calibration. Enable EEPROM_SETTINGS to store results.
-  #if ANYCUBIC_PROBE_VERSION > 0
+  #if OPTION_ANYCUBIC_PROBE_VERSION > 0
     #define DELTA_AUTO_CALIBRATION
   #endif
 
@@ -1163,7 +1163,7 @@
     #define PROBE_MANUALLY_STEP 0.05      // (mm)
   #endif
 
-  #if ENABLED(ANYCUBIC_KOSSEL_PLUS)
+  #if ENABLED(OPTION_ANYCUBIC_KOSSEL_PLUS)
     // Print surface diameter/2 minus unreachable space (avoid collisions with vertical towers).
     #define PRINTABLE_RADIUS       116.0  // (mm)
     // Center-to-center distance of the holes in the diagonal push rods.
@@ -1429,7 +1429,7 @@
 #define X_MAX_ENDSTOP_HIT_STATE HIGH
 #define Y_MIN_ENDSTOP_HIT_STATE HIGH
 #define Y_MAX_ENDSTOP_HIT_STATE HIGH
-#if ANYCUBIC_PROBE_VERSION == 1   // V1 is NO, V2 is NC
+#if OPTION_ANYCUBIC_PROBE_VERSION == 1   // V1 is NO, V2 is NC
   #define Z_MIN_ENDSTOP_HIT_STATE LOW
 #else
   #define Z_MIN_ENDSTOP_HIT_STATE HIGH
@@ -1617,7 +1617,7 @@
  * The probe replaces the Z-MIN endstop and is used for Z homing.
  * (Automatically enables USE_PROBE_FOR_Z_HOMING.)
  */
-#if ANYCUBIC_PROBE_VERSION > 0
+#if OPTION_ANYCUBIC_PROBE_VERSION > 0
   #define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
 #endif
 
@@ -1658,7 +1658,7 @@
  * Use G29 repeatedly, adjusting the Z height at each point with movement commands
  * or (with LCD_BED_LEVELING) the LCD controller.
  */
-#if ANYCUBIC_PROBE_VERSION == 0
+#if OPTION_ANYCUBIC_PROBE_VERSION == 0
   #define PROBE_MANUALLY
 #endif
 
@@ -1666,7 +1666,7 @@
  * A Fix-Mounted Probe either doesn't deploy or needs manual deployment.
  *   (e.g., an inductive probe or a nozzle-based probe-switch.)
  */
-#if ANYCUBIC_PROBE_VERSION > 0
+#if OPTION_ANYCUBIC_PROBE_VERSION > 0
   #define FIX_MOUNTED_PROBE
 #endif
 
@@ -1879,9 +1879,9 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#if ANYCUBIC_PROBE_VERSION == 2
+#if OPTION_ANYCUBIC_PROBE_VERSION == 2
   #define NOZZLE_TO_PROBE_OFFSET { 0, 0, -16.8 }
-#elif ANYCUBIC_PROBE_VERSION == 1
+#elif OPTION_ANYCUBIC_PROBE_VERSION == 1
   #define NOZZLE_TO_PROBE_OFFSET { 0, 0, -19.0 }
 #else
   #define NOZZLE_TO_PROBE_OFFSET { 0, 0, 0 }
@@ -1989,7 +1989,7 @@
 #define PROBE_OFFSET_ZMAX    20   // (mm)
 
 // Enable the M48 repeatability test to test probe accuracy
-#if ANYCUBIC_PROBE_VERSION > 0
+#if OPTION_ANYCUBIC_PROBE_VERSION > 0
   #define Z_MIN_PROBE_REPEATABILITY_TEST
 #endif
 
@@ -2356,7 +2356,7 @@
  *   leveling in steps so you can manually adjust the Z height at each grid-point.
  *   With an LCD controller the process is guided step-by-step.
  */
-#if ANYCUBIC_PROBE_VERSION == 0
+#if OPTION_ANYCUBIC_PROBE_VERSION == 0
   #define AUTO_BED_LEVELING_3POINT
 #else
 //#define AUTO_BED_LEVELING_LINEAR

@@ -18,4 +18,4 @@ STM32F103/F407 have native USB capabilities, but this board uses a CH340 USB-ser
 
 ![](images/3pullup.jpg)
 
-4. Set `default_envs` to `mks_robin_nano_v1v2_usbmod` or `mks_robin_nano_v1_3_f4_usbmod` in `platformio.ini`. Add/uncomment `USB_MOD` in `Configuration.h` and build Marlin.
+4. Set `default_envs` to `mks_robin_nano_v1v2_usbmod` or `mks_robin_nano_v1_3_f4_usbmod` in `platformio.ini`. Add/uncomment `OPTION_USB_MOD` in `Configuration.h` and build Marlin.

@@ -51,17 +51,19 @@
  */
 
 // VM8201 Display unit
-//#define K8200_VM8201
+//#define OPTION_K8200_VM8201 // Enable for the VM8201 display unit
 
 // K8204 Z axis upgrade rod and coupler -> TODO
-//#define K8200_K8204
+//#define OPTION_K8200_K8204 // Enable for the K8204 Z axis upgrade
 
 //
 // Full Graphic Controller
 //  e.g., https://reprap.org/wiki/RepRapDiscount_Full_Graphic_Smart_Controller
 //     or https://www.open-electronics.org/full-graphic-smart-controller-display-for-3drag-3dprinter/
 //
-#define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+#if DISABLED(OPTION_K8200_VM8201)
+  #define REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+#endif
 
 //===========================================================================
 //============================= Getting Started =============================
@@ -175,7 +177,7 @@
 
 // Printer's unique ID, used by some programs to differentiate between machines.
 // Choose your own or use a service like https://www.uuidgenerator.net/version4
-#if ENABLED(K8200_VM8201)
+#if ENABLED(OPTION_K8200_VM8201)
   #define MACHINE_UUID "2b7dea3b-844e-4ab1-aa96-bb6406607d6e" // K8200 standard config with VM8201 (Display)
 #else
   #define MACHINE_UUID "92f72de1-c211-452e-9f2b-61ef88a4751e" // K8200 standard config without VM8201 (Display)
@@ -1477,7 +1479,7 @@
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
 
-#if ENABLED(K8200_K8204)
+#if ENABLED(OPTION_K8200_K8204)
   #define ZSTEPS 2133.333
 #else
   #define ZSTEPS 2560
@@ -2930,7 +2932,7 @@
 // @section interface
 
 // K8200: for Display VM8201 with SD slot
-#if ANY(K8200_VM8201, REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER)
+#if ANY(OPTION_K8200_VM8201, REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER)
 
 /**
  * LCD LANGUAGE
@@ -2990,13 +2992,13 @@
 // This option overrides the default number of encoder pulses needed to
 // produce one step. Should be increased for high-resolution encoders.
 //
-#define ENCODER_PULSES_PER_STEP 4 // K8200_VM8201/REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER: four steps per encoder step
+#define ENCODER_PULSES_PER_STEP 4 // OPTION_K8200_VM8201/REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER: four steps per encoder step
 
 //
 // Use this option to override the number of step signals required to
 // move between next/prev menu items.
 //
-#define ENCODER_STEPS_PER_MENU_ITEM 1 // K8200_VM8201/REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER: One step per menu item
+#define ENCODER_STEPS_PER_MENU_ITEM 1 // OPTION_K8200_VM8201/REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER: One step per menu item
 
 /**
  * Encoder Direction Options
@@ -3023,7 +3025,7 @@
 //  If CLOCKWISE normally moves DOWN this makes it go UP.
 //  If CLOCKWISE normally moves UP this makes it go DOWN.
 //
-#if ENABLED(K8200_VM8201)
+#if ENABLED(OPTION_K8200_VM8201)
   #define REVERSE_MENU_DIRECTION // K8200: for Display VM8201 encoder on right side
 #endif
 
@@ -3068,7 +3070,7 @@
 #define INDIVIDUAL_AXIS_HOMING_MENU
 //#define INDIVIDUAL_AXIS_HOMING_SUBMENU
 
-#endif // K8200_VM8201 || REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
+#endif // OPTION_K8200_VM8201 || REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER
 
 //
 // SPEAKER/BUZZER
@@ -3131,7 +3133,7 @@
 //
 // ULTIMAKER Controller.
 //
-#if ENABLED(K8200_VM8201)
+#if ENABLED(OPTION_K8200_VM8201)
   #define ULTIMAKERCONTROLLER // K8200: for Display VM8201
 #endif
 

@@ -1160,7 +1160,7 @@
    *
    * Set the default state here, change with 'M401 S' or UI, use M500 to save, M502 to reset.
    */
-  #if ENABLED(SV02_3DTOUCH)
+  #if ENABLED(OPTION_SV02_3DTOUCH)
     #define BLTOUCH_HS_MODE true
   #endif
 

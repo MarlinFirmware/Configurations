@@ -1452,8 +1452,8 @@
  * Override with M92 (when enabled below)
  *                                      X, Y, Z [, I [, J [, K...]]], E0 [, E1[, E2...]]
  */
-#define PRO_B_WITH_LEADSCREW
-#if ENABLED(PRO_B_WITH_LEADSCREW)       // M8 leadscrew version
+#define OPTION_PRO_B_WITH_LEADSCREW // Enable for an M8 leadscrew, disable for M8 threaded rod
+#if ENABLED(OPTION_PRO_B_WITH_LEADSCREW)       // M8 leadscrew version
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 78.74, 78.74, 400, 105 }
 #else                                   // M8 threaded rod version
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 78.74, 78.74, 2560, 105 }

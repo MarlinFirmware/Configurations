@@ -1,6 +1,6 @@
 # Dreammaker Overlord Pro
 
-Overlord Pro needs larger PSU than stock PSU. Uncomment `#define OVERLORD_PRO_UPGRADED_PSU` to enable heated bed.
+Overlord Pro needs larger PSU than stock PSU. Uncomment `#define OPTION_OVERLORD_PRO_UPGRADED_PSU` to enable heated bed.
 
 ## Details
 

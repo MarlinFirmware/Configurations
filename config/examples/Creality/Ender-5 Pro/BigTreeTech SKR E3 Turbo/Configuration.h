@@ -24,7 +24,7 @@
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
 // Enable this option for BLTouch support
-//#define USE_BLTOUCH
+//#define OPTION_USE_BLTOUCH // Enable for an installed BLTouch
 
 /**
  * Configuration.h
@@ -1569,7 +1569,7 @@
 //#define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
 
 // Force the use of the probe for Z-axis homing
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define USE_PROBE_FOR_Z_HOMING
 #endif
 
@@ -1635,7 +1635,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define BLTOUCH
 #endif
 
@@ -2297,7 +2297,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define AUTO_BED_LEVELING_BILINEAR
 #endif
 //#define AUTO_BED_LEVELING_UBL

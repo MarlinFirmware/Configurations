@@ -45,9 +45,9 @@
  * by Kingroon on their blog and youtube
  * https://kingroon.com/blogs/downloads/kingroon-kp3s-bltouch-installation
  * https://www.youtube.com/watch?v=s2ZiibBKVKI
- * un-comment USE_BLTOUCH if a BL-Touch is installed on your printer.
+ * un-comment OPTION_USE_BLTOUCH if a BL-Touch is installed on your printer.
 */
-//#define USE_BLTOUCH
+//#define OPTION_USE_BLTOUCH // Enable for an installed BLTouch
 
 /**
  * after the BL-Touch is installed the offset between the probe and nozzle
@@ -1406,7 +1406,7 @@
 #define X_MAX_ENDSTOP_HIT_STATE HIGH
 #define Y_MIN_ENDSTOP_HIT_STATE LOW
 #define Y_MAX_ENDSTOP_HIT_STATE HIGH
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define Z_MIN_ENDSTOP_HIT_STATE HIGH
   #define Z_MAX_ENDSTOP_HIT_STATE LOW
 #else
@@ -1588,7 +1588,7 @@
  * The probe replaces the Z-MIN endstop and is used for Z homing.
  * (Automatically enables USE_PROBE_FOR_Z_HOMING.)
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define USE_PROBE_FOR_Z_HOMING
 #else
   #define Z_MIN_PROBE_USES_Z_MIN_ENDSTOP_PIN
@@ -1607,7 +1607,7 @@
  *    - Normally-closed (NC) also connect to GND.
  *    - Normally-open (NO) also connect to 5V.
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define Z_MIN_PROBE_PIN Z_MAX_PIN
 #endif
 
@@ -1658,7 +1658,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define BLTOUCH
 #endif
 
@@ -2320,7 +2320,7 @@
  */
 //#define AUTO_BED_LEVELING_3POINT
 //#define AUTO_BED_LEVELING_LINEAR
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define AUTO_BED_LEVELING_BILINEAR
 #else
   #define MESH_BED_LEVELING
@@ -2566,7 +2566,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#ifdef USE_BLTOUCH
+#ifdef OPTION_USE_BLTOUCH
   #define Z_SAFE_HOMING
 #endif
 

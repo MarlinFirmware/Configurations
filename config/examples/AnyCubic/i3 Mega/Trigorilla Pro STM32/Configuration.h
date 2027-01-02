@@ -23,8 +23,8 @@
 #error "Don't build with import-2.1.x configurations!"
 #error "Use the 'bugfix...' or 'release...' configurations matching your Marlin version."
 
-//#define USE_BLTOUCH
-//#define I3MEGA_HAS_TMC2208
+//#define USE_BLTOUCH // Enable for an installed BLTouch. Also set SERVO0_PIN and a probe pin, as the board has no default.
+//#define OPTION_I3MEGA_HAS_TMC2208 // Enable for TMC2208 drivers
 
 /**
  * Configuration.h
@@ -173,7 +173,7 @@
  *          TMC5130, TMC5130_STANDALONE, TMC5160, TMC5160_STANDALONE
  * :['A4988', 'A5984', 'DRV8825', 'LV8729', 'TB6560', 'TB6600', 'TMC2100', 'TMC2130', 'TMC2130_STANDALONE', 'TMC2160', 'TMC2160_STANDALONE', 'TMC2208', 'TMC2208_STANDALONE', 'TMC2209', 'TMC2209_STANDALONE', 'TMC2240', 'TMC2660', 'TMC2660_STANDALONE', 'TMC5130', 'TMC5130_STANDALONE', 'TMC5160', 'TMC5160_STANDALONE']
  */
-#if ENABLED(I3MEGA_HAS_TMC2208)
+#if ENABLED(OPTION_I3MEGA_HAS_TMC2208)
   #define ELSE_DRIVER_TYPE TMC2208_STANDALONE
 #else
   #define ELSE_DRIVER_TYPE A4988

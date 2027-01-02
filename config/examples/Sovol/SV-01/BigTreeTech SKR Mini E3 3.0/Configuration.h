@@ -40,8 +40,8 @@
 #define CONFIGURATION_H_VERSION 02010301
 
 // @section custom
-//#define SOVOL_FIXED_PROBE
-//#define SV01_3DTOUCH // Enable for 3D Touch / BLTouch
+//#define OPTION_SOVOL_FIXED_PROBE // Enable for the fixed probe
+//#define OPTION_SV01_3DTOUCH // Enable for 3D Touch / BLTouch
 
 //===========================================================================
 //============================= Getting Started =============================
@@ -1611,7 +1611,7 @@
  * A Fix-Mounted Probe either doesn't deploy or needs manual deployment.
  *   (e.g., an inductive probe or a nozzle-based probe-switch.)
  */
-#ifdef SOVOL_FIXED_PROBE
+#ifdef OPTION_SOVOL_FIXED_PROBE
   #define FIX_MOUNTED_PROBE
 #endif
 
@@ -1635,7 +1635,7 @@
 /**
  * The BLTouch probe uses a Hall effect sensor and emulates a servo.
  */
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define BLTOUCH
 #endif
 
@@ -1930,7 +1930,7 @@
 //#define PROBE_OFFSET_ZMAX  20   // (mm)
 
 // Enable the M48 repeatability test to test probe accuracy
-#if ENABLED(SV01_3DTOUCH)
+#if ENABLED(OPTION_SV01_3DTOUCH)
   #define Z_MIN_PROBE_REPEATABILITY_TEST
 #endif
 
@@ -2297,7 +2297,7 @@
  *   leveling in steps so you can manually adjust the Z height at each grid-point.
  *   With an LCD controller the process is guided step-by-step.
  */
-#if ANY(SOVOL_FIXED_PROBE, SV01_3DTOUCH)
+#if ANY(OPTION_SOVOL_FIXED_PROBE, OPTION_SV01_3DTOUCH)
   #define AUTO_BED_LEVELING_UBL
 #else
   #define MESH_BED_LEVELING
@@ -2545,7 +2545,7 @@
  * - Allows Z homing only when XY positions are known and trusted.
  * - If stepper drivers sleep, XY homing may be required again before Z homing.
  */
-#if ANY(SOVOL_FIXED_PROBE, SV01_3DTOUCH)
+#if ANY(OPTION_SOVOL_FIXED_PROBE, OPTION_SV01_3DTOUCH)
   #define Z_SAFE_HOMING
 #endif
 

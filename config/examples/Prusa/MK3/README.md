@@ -9,10 +9,10 @@
 Flags specific to this printer/configuration:
 
 - `MK3_FAN_PINS` - Disable this for `FAN0_PIN 8` and `FAN1_PIN 6`
-- `GEARBOX_BEAR` - Is printer equipped with a 3.5:1 gearbox on the extruder?
-- `LOWBAUD` - Printer needs lower baudrate?
-- `TALLBEAR` - Tall Bear (320mm)?
-- `SUPERPINDA` - SuperPinda present?
+- `OPTION_GEARBOX_BEAR` - Is printer equipped with a 3.5:1 gearbox on the extruder?
+- `OPTION_LOWBAUD` - Printer needs lower baudrate?
+- `OPTION_TALLBEAR` - Tall Bear (320mm)?
+- `OPTION_SUPERPINDA` - SuperPinda present?
 
 ## Changes to Start G-code
 The `W` in Průša's `G28 W ; home all without mesh bed level` default G-code does not exist in Marlin and [`G80 ; mesh bed leveling`](//marlinfw.org/docs/gcode/G080.html) cancels the current motion mode, so no bed leveling will take place.
