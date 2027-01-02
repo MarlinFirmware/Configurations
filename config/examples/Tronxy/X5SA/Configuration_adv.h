@@ -1114,10 +1114,10 @@
    * Orientation for the automatically-calculated probe positions.
    * Override Z stepper align points with 'M422 S<index> X<pos> Y<pos>'
    *
-   * 2 Steppers:  (0)     (1)
-   *               |       |   2   |
-   *               | 1   2 |       |
-   *               |       |   1   |
+   * 2 Steppers:  (0)     (1)     (2)     (3)
+   *               |       |   2   |       |   1   |
+   *               | 1   2 |       | 2   1 |       |
+   *               |       |   1   |       |   2   |
    *
    * 3 Steppers:  (0)     (1)     (2)     (3)
    *               |   3   | 1     | 2   1 |     2 |
@@ -1911,6 +1911,7 @@
 
   //#define SD_IGNORE_AT_STARTUP            // Don't mount the SD card when starting up
   //#define SDCARD_READONLY                 // Read-only SD card (to save over 2K of flash)
+  //#define MEDIA_FORMAT                    // Format the selected media as FAT32 with 'M50 F'. All files are lost.
 
   //#define GCODE_REPEAT_MARKERS            // Enable G-code M808 to set repeat markers and do looping
 
@@ -2150,6 +2151,14 @@
    * :[ 'LCD', 'ONBOARD', 'CUSTOM_CABLE' ]
    */
   //#define SDCARD_CONNECTION LCD
+
+  /**
+   * STM32H7: run the SD card in the board's own slot at high speed (50 MHz, or 48 MHz on STM32H743), if the card can.
+   * Default: 25 MHz (24 MHz on STM32H743). Lower values are allowed.
+   * For high speed use 50000000. Other values above 25 MHz may give no more than 25 MHz.
+   * Needs short, clean wires to the card.
+   */
+  //#define SDIO_CLOCK 50000000
 
   // Enable if SD detect is rendered useless (e.g., by using an SD extender)
   //#define NO_SD_DETECT
@@ -2694,6 +2703,12 @@
 #endif
 
 // @section probes
+
+/**
+ * Explain probe failures in plain English, e.g., "Probe: Triggered at Z9.80 before reaching the bed..."
+ * Prints the reason and what to check when probing fails, without enabling DEBUG_LEVELING_FEATURE.
+ */
+//#define EXPLAIN_PROBE_FAILURES
 
 /**
  * Thermal Probe Compensation

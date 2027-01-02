@@ -104,6 +104,7 @@ jobs:
 
     strategy:
       fail-fast: false
+      max-parallel: 5  # Leave room for other jobs: the account runs 20 at once
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
 

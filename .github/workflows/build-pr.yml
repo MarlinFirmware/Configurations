@@ -165,9 +165,14 @@ jobs:
     - name: Skip configs with no effective changes
       if: env.DIRS != ''
       env:
+        GH_TOKEN: ${{ github.token }}
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
-        git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$BASE_SHA"
+        # Compare with where the PR branched off, not with the tip of the base
+        # branch, or a stale PR also builds whatever has changed upstream since.
+        FORK=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$HEAD_SHA" --jq .merge_base_commit.sha) || FORK=$BASE_SHA
+        git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$FORK"
         mapfile -t dirs <<<"$DIRS"
         KEEP=$(ci/.github/scripts/changed-configs --marlin "$PWD/Marlin" FETCH_HEAD "${dirs[@]}")
 
@@ -234,6 +239,7 @@ jobs:
 
     strategy:
       fail-fast: false
+      max-parallel: 5  # Leave room for other jobs: the account runs 20 at once
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
 
